@@ -306,6 +306,71 @@
       font-size: 0.82rem;
       background: #fff;
     }
+    
+    .info-tip {
+      position: relative;
+      display: inline;
+      margin-left: 3px;
+      color: var(--accent);
+      font-size: 0.85em;
+      cursor: pointer;
+      user-select: none;
+    }
+    /* Invisible hover bridge so moving from ⓘ to the popup never drops hover */
+    .info-tip::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      bottom: 100%;
+      height: 12px;
+      display: none;
+    }
+    .info-tip.is-open::before,
+    .info-tip:hover::before,
+    .info-tip:focus-within::before {
+      display: block;
+    }
+    .info-tip-panel {
+      display: none;
+      position: fixed;
+      width: min(320px, calc(100vw - 24px));
+      max-height: min(260px, calc(100vh - 32px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 400;
+      line-height: 1.5;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+      z-index: 60;
+      cursor: text;
+      user-select: text;
+      -webkit-user-select: text;
+      text-align: left;
+    }
+    .info-tip.is-open .info-tip-panel,
+    .info-tip:hover .info-tip-panel,
+    .info-tip:focus-within .info-tip-panel {
+      display: block;
+    }
+    .info-tip-text {
+      display: block;
+    }
+    .info-tip-formula {
+      display: block;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>
@@ -485,6 +550,90 @@
         why: "Q1 has been parametric inference in every documented January call (across both 2024 and 2026), and 2 of the 3 Januaries tested proportion p—even though midterms emphasize mean μ.",
         subtopics: ["Sample proportion p̂ = X/n", "Wald CI (95% and 99%)", "One-/two-sided Z-test & p-value", "α = 0.05 vs 0.01 decision check", "4× rule for halving CI width", "Worst-case sample size (p̂ = 0.5)"],
         understand: "How to move smoothly from binary counts (X out of n) to a point estimate, Wald confidence interval, Z-test conclusion, and sample-size planning.",
+        understandTooltips: {
+  "Point Estimate": {
+    text: "The proportion of successes observed in the sample.",
+    formula: "p̂ = X / n"
+  },
+
+  "Wald Confidence Interval": {
+    text: "An approximate confidence interval for the population proportion p, calculated around the sample proportion p̂.",
+    formula: "p̂ ± z₍α/₂₎ · √[p̂(1 − p̂) / n]",
+    extra: `
+      <strong>Standard Error (SE):</strong><br>
+      SE = √[p̂(1 − p̂) / n]
+      <br><br>
+      <strong>Common critical values:</strong><br>
+      90% CI: z₍α/₂₎ = 1.645<br>
+      95% CI: z₍α/₂₎ = 1.96<br>
+      99% CI: z₍α/₂₎ = 2.576
+    `
+  },
+
+  "Z-test Conclusion": {
+    text: "Determine whether the sample provides sufficient evidence to reject the hypothesized population proportion p₀.",
+    formula: `
+      <strong>Z-test statistic:</strong><br>
+      Z = (p̂ − p₀) / √[p₀(1 − p₀) / n]
+      <br><br>
+      <strong>Under H₀:</strong><br>
+      Z ≈ N(0, 1)
+    `,
+    extra: `
+      <strong>A. P-value Approach</strong><br>
+      Compare the p-value with the significance level α.
+      <br><br>
+      p-value ≤ α → <strong>Reject H₀</strong><br>
+      (Statistically significant)
+      <br><br>
+      p-value > α → <strong>Fail to reject H₀</strong><br>
+      (Not statistically significant)
+      <br><br>
+
+      <strong>B. Critical Value Approach</strong><br>
+      Compare the observed statistic Zₒᵦₛ with the critical value.
+      <br><br>
+
+      <strong>Upper-tailed test:</strong><br>
+      H₁: p > p₀<br>
+      Reject H₀ if Zₒᵦₛ ≥ z₍α₎.
+      <br><br>
+
+      <strong>Lower-tailed test:</strong><br>
+      H₁: p < p₀<br>
+      Reject H₀ if Zₒᵦₛ ≤ −z₍α₎.
+      <br><br>
+
+      <strong>Two-tailed test:</strong><br>
+      H₁: p ≠ p₀<br>
+      Reject H₀ if |Zₒᵦₛ| ≥ z₍α/₂₎.
+    `
+  },
+
+  // "Sample-size Planning": {
+  //   text: "Calculate the minimum sample size needed to achieve a target margin of error E. Use p̂ = 0.5 when the population proportion is unknown (worst-case scenario).",
+  //   formula: "n ≥ z₍α/₂₎² · p̂(1 − p̂) / E²"
+  // }
+  "Sample-size Planning": {
+  text: "Determine the minimum sample size needed to achieve a desired margin of error E at a given confidence level.",
+  formula: `
+    <strong>General formula:</strong><br>
+    n ≥ [z₍α/₂₎ / E]² · p̂(1 − p̂)
+    <br><br>
+    <strong>Worst-case formula (p̂ = 0.5):</strong><br>
+    n ≥ z₍α/₂₎² / (4E²)
+  `,
+  extra: `
+    <strong>Key exam rules:</strong><br>
+    • <strong>Margin of Error:</strong> E = z₍α/₂₎ · √[p̂(1 − p̂) / n]<br>
+    • <strong>Unknown proportion:</strong> Use p̂ = 0.5 (maximum variance = 0.25).<br>
+    • <strong>4× rule:</strong> Halving E requires 4× the sample size.<br>
+    • <strong>CI width:</strong> W = 2E.<br>
+    • <strong>Rounding:</strong> Always round n up to the next integer (⌈n⌉).<br>
+    • Higher confidence level → larger required sample size.
+  `
+},
+},
         definitions: [
           "Wald CI: Asymptotic normal confidence interval for p based on p̂: p̂ ± z_(α/2) · √[p̂(1 − p̂) / n].",
           "Worst-case p̂ = 0.5: Maximizes variance p̂(1 − p̂) = 0.25, guaranteeing the CI width bound holds for any true p."
@@ -892,6 +1041,49 @@
       qTopicFilter.appendChild(opt);
     });
 
+    
+    // Understand Text with Tooltips (inline-safe markup)
+    function renderUnderstandText(topic) {
+      window.addEventListener("scroll", e => {
+        if (activeTip && activeTip.querySelector(".info-tip-panel")?.contains(e.target)) {
+          return;
+        }
+        if (activeTip) positionPanel(activeTip);
+      }, true);
+      const tooltips = topic.understandTooltips;
+      if (!tooltips || typeof tooltips !== "object") {
+        return topic.understand;
+      }
+      const keys = Object.keys(tooltips).sort((a, b) => b.length - a.length);
+      if (!keys.length) {
+        return topic.understand;
+      }
+      const lookup = {};
+      keys.forEach(k => {
+        lookup[k.toLowerCase()] = tooltips[k];
+      });
+      const escaped = keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const pattern = new RegExp(`(${escaped.join("|")})`, "gi");
+      return topic.understand.replace(pattern, match => {
+        const entry = lookup[match.toLowerCase()];
+        if (!entry) return match;
+        const safeText = String(entry.text || "").replace(/"/g, "&quot;");
+        const formulaHtml = entry.formula
+          ? `<span class="info-tip-formula">${entry.formula}</span>`
+          : "";
+        const extraHtml = entry.extra
+          ? `<span class="info-tip-formula">${entry.extra}</span>`
+          : "";
+        
+        return (
+          `${match}<span class="info-tip" tabindex="0" role="button" aria-expanded="false" ` +
+          `aria-label="${safeText}">ⓘ` +
+          `<span class="info-tip-panel" role="tooltip">` +
+          `<span class="info-tip-text">${entry.text || ""}</span>` +
+          `${formulaHtml}${extraHtml}</span></span>`
+        );
+      });
+    }
     // Topics Render
     function renderTopics() {
       const q = document.getElementById("topicSearch").value.toLowerCase();
@@ -914,7 +1106,8 @@
           <div class="topic-body">
             <div class="two-col">
               <div>
-                <p><strong>What to understand:</strong> ${t.understand}</p>
+
+                <p><strong>What to understand:</strong> ${renderUnderstandText(t)}</p>
                 <p><strong>Subtopics:</strong> ${t.subtopics.join(" · ")}</p>
                 <p><strong>Key definitions:</strong></p>
                 <ul class="compact">${t.definitions.map(d => `<li>${d}</li>`).join("")}</ul>
