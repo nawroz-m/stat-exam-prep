@@ -604,33 +604,6 @@
       margin: 0 0 6px;
     }
 
-    /* .formula-item {
-      background: #f8fafc;
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      padding: 8px 11px;
-      margin-bottom: 6px;
-      font-size: 0.86rem;
-    }
-
-    .formula-expr {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88rem;
-      font-weight: 600;
-      overflow-x: auto;
-    }
-
-    .formula-meta {
-      margin-top: 4px;
-      font-size: 0.81rem;
-      color: var(--muted);
-    }
-
-    .formula-meta strong {
-      color: var(--text);
-      font-weight: 600;
-    } */
-
     .formula-item {
       background: #f8fafc;
       border-left: 3px solid var(--accent);
@@ -916,109 +889,43 @@
         janEvidence: "2 of 3 January calls (2024 & 2026)",
         refs: "Jan 17 '24 Q1; Jan 12 '26 Q1; Feb '25/'26 Q1; Jun '24/'26 Q1; Jul '26 Q1; Notes 17/12 Ex. 1",
         why: "Q1 has been parametric inference in every documented January call (across both 2024 and 2026), and 2 of the 3 Januaries tested proportion p—even though midterms emphasize mean μ.",
-        subtopics: ["Sample proportion p̂ = X/n", "Wald CI (95% and 99%)", "One-/two-sided Z-test & p-value", "α = 0.05 vs 0.01 decision check", "4× rule for halving CI width", "Worst-case sample size (p̂ = 0.5)"],
-
+        subtopics: [
+          "Sample proportion p̂ = X/n",
+          "Wald CI (95% and 99%)",
+          "One-/two-sided Z-test & p-value",
+          "α = 0.05 vs 0.01 decision check",
+          "4× rule for halving CI width",
+          "Worst-case sample size (p̂ = 0.5)"
+        ],
         subtopicGroups: [
-          { group: "Estimation", items: ["Sample proportion", "95% and 99% Wald CIs"] },
-          { group: "Hypothesis Testing", items: ["One- and two-sided Z-tests", "p-values", "α = 0.05 vs. 0.01"] },
-          { group: "Precision", items: ["Margin of error", "CI width", "4× rule"] },
-          { group: "Planning", items: ["Worst-case proportion", "minimum sample size"] }
+          { group: "Point & Interval Estimation", items: ["Sample proportion p̂ = X/n", "Asymptotic normal Wald CI (95% and 99%)", "Standard error SE_CI = √[p̂(1−p̂)/n]"] },
+          { group: "Hypothesis Testing", items: ["Null standard error SE₀ = √[p₀(1−p₀)/n]", "One-sided & two-sided Z-tests", "Exact p-value & α = 0.05 vs 0.01 decision sensitivity"] },
+          { group: "Sample Size Planning", items: ["Margin of error E = W/2", "Worst-case variance max p̂(1−p̂) = 0.25 at p̂ = 0.5", "4× sample size multiplier to halve CI width"] }
         ],
         keyDefinitions: [
-          { term: "Standard error", definition: "Estimated spread of the sampling distribution of p̂." },
-          { term: "Significance level (α)", definition: "Maximum probability of rejecting a true null hypothesis H₀." },
-          { term: "p-value", definition: "Probability of observing data at least as extreme as the sample assuming H₀ is true." },
-          { term: "Margin of error", definition: "Half the width of a confidence interval; the maximum expected estimation offset." }
+          { term: "Point Estimator (p̂)", definition: "Sample success proportion p̂ = X/n, an unbiased point estimator of the true population proportion p." },
+          { term: "Wald CI", definition: "Asymptotic normal confidence interval p̂ ± z_(α/2)·√[p̂(1−p̂)/n], valid under large samples (n p̂ ≥ 10 and n(1−p̂) ≥ 10)." },
+          { term: "Standard Error (SE_CI vs SE₀)", definition: "SE_CI = √[p̂(1−p̂)/n] centers the CI at p̂, whereas SE₀ = √[p₀(1−p₀)/n] evaluates the Z-statistic under H₀: p = p₀." },
+          { term: "Worst-Case Planning", definition: "Setting p̂ = 0.5 maximizes variance p̂(1−p̂) = 0.25, guaranteeing target precision E for any true p." }
         ],
-
         understand: "How to move smoothly from binary counts (X out of n) to a point estimate, Wald confidence interval, Z-test conclusion, and sample-size planning.",
         understandTooltips: {
-          "Point Estimate": {
-            text: "The proportion of successes observed in the sample.",
-            formula: "p̂ = X / n"
+          "SE Distinction": {
+            text: "Confidence intervals use SE_CI = √[p̂(1−p̂)/n] because true p is unknown. Hypothesis tests use SE₀ = √[p₀(1−p₀)/n] because H₀ assumes p = p₀."
           },
-
-          "Wald Confidence Interval": {
-            text: "An approximate confidence interval for the population proportion p, calculated around the sample proportion p̂.",
-            formula: "p̂ ± z₍α/₂₎ · √[p̂(1 − p̂) / n]",
-            extra: `
-      <strong>Standard Error (SE):</strong><br>
-      SE = √[p̂(1 − p̂) / n]
-      <br><br>
-      <strong>Common critical values:</strong><br>
-      90% CI: z₍α/₂₎ = 1.645<br>
-      95% CI: z₍α/₂₎ = 1.96<br>
-      99% CI: z₍α/₂₎ = 2.576
-    `
+          "4× Rule": {
+            text: "Since CI width W ∝ 1/√n, cutting margin of error E in half requires 2² = 4 times the sample size."
           },
-
-          "Z-test Conclusion": {
-            text: "Determine whether the sample provides sufficient evidence to reject the hypothesized population proportion p₀.",
-            formula: `
-            <strong>Z-test statistic:</strong><br>
-            Z = (p̂ − p₀) / √[p₀(1 − p₀) / n]
-            <br><br>
-            <strong>Under H₀:</strong><br>
-            Z ≈ N(0, 1)
-          `,
-            extra: `
-            <strong>A. P-value Approach</strong><br>
-            Compare the p-value with the significance level α.
-            <br><br>
-            p-value ≤ α → <strong>Reject H₀</strong><br>
-            (Statistically significant)
-            <br><br>
-            p-value > α → <strong>Fail to reject H₀</strong><br>
-            (Not statistically significant)
-            <br><br>
-
-            <strong>B. Critical Value Approach</strong><br>
-            Compare the observed statistic Zₒᵦₛ with the critical value.
-            <br><br>
-
-            <strong>Upper-tailed test:</strong><br>
-            H₁: p > p₀<br>
-            Reject H₀ if Zₒᵦₛ ≥ z₍α₎.
-            <br><br>
-
-            <strong>Lower-tailed test:</strong><br>
-            H₁: p < p₀<br>
-            Reject H₀ if Zₒᵦₛ ≤ −z₍α₎.
-            <br><br>
-
-            <strong>Two-tailed test:</strong><br>
-            H₁: p ≠ p₀<br>
-            Reject H₀ if |Zₒᵦₛ| ≥ z₍α/₂₎.
-          `
-          },
-
-          "Sample-size Planning": {
-            text: "Determine the minimum sample size needed to achieve a desired margin of error E at a given confidence level.",
-            formula: `
-          <strong>General formula:</strong><br>
-          n ≥ [z₍α/₂₎ / E]² · p̂(1 − p̂)
-          <br><br>
-          <strong>Worst-case formula (p̂ = 0.5):</strong><br>
-          n ≥ z₍α/₂₎² / (4E²)
-        `,
-            extra: `
-          <strong>Key exam rules:</strong><br>
-          • <strong>Margin of Error:</strong> E = z₍α/₂₎ · √[p̂(1 − p̂) / n]<br>
-          • <strong>Unknown proportion:</strong> Use p̂ = 0.5 (maximum variance = 0.25).<br>
-          • <strong>4× rule:</strong> Halving E requires 4× the sample size.<br>
-          • <strong>CI width:</strong> W = 2E.<br>
-          • <strong>Rounding:</strong> Always round n up to the next integer (⌈n⌉).<br>
-          • Higher confidence level → larger required sample size.
-        `
-          },
+          "Alpha Sensitivity": {
+            text: "Always compare the p-value against both α = 0.05 and α = 0.01 when asked if test conclusions change across significance levels."
+          }
         },
-        formulas: [
-          { expr: "p̂ = X / n", note: "X = successes, n = sample size" },
-          { expr: "CI = p̂ ± z_(α/2) · √[p̂(1 − p̂) / n]", note: "z = 1.96 (95%), z = 2.576 (99%)" },
-          { expr: "Z = (p̂ − p₀) / √[p₀(1 − p₀) / n]", note: "Null proportion p₀ used in test SE under H₀" },
-          { expr: "n ≥ (z_(α/2) / (W/2))² · p̂(1 − p̂)  →  4× to halve width W", note: "Full width W = 2 × margin of error" }
+        definitions: [
+          "Point Estimator (p̂): Sample success proportion p̂ = X/n, an unbiased point estimator of the true population proportion p.",
+          "Wald CI: Asymptotic normal confidence interval p̂ ± z_(α/2)·√[p̂(1−p̂)/n], valid under large samples (n p̂ ≥ 10 and n(1−p̂) ≥ 10).",
+          "Standard Error (SE_CI vs SE₀): SE_CI = √[p̂(1−p̂)/n] centers the CI at p̂, whereas SE₀ = √[p₀(1−p₀)/n] evaluates the Z-statistic under H₀: p = p₀.",
+          "Worst-Case Planning: Setting p̂ = 0.5 maximizes variance p̂(1−p̂) = 0.25, guaranteeing target precision E for any true p."
         ],
-
         formulaGroups: [
           {
             group: "Estimation",
@@ -1027,7 +934,7 @@
                 formula: "p̂ = X / n",
                 purpose: "Calculates the sample proportion of successes.",
                 whenToUse: "First step for any binary survey or count dataset.",
-                vars: "X = successes, n = sample size"
+                vars: "X = observed successes, n = total independent trials"
               }
             ]
           },
@@ -1036,11 +943,11 @@
             flowNote: "Uses SE_CI = √[p̂(1 − p̂) / n] from the sample estimate p̂ (not p₀).",
             items: [
               {
-                formula: "p̂ ± z_(α/2) × √[p̂(1 − p̂) / n]",
+                formula: "CI = p̂ ± z_(α/2) · √[p̂(1 − p̂) / n]",
                 purpose: "Constructs an asymptotic Wald confidence interval for p.",
                 whenToUse: "When estimating a plausible range for p with large n.",
                 vars: "z_(α/2) = 1.96 (95%), 2.576 (99%)",
-                distinction: "Margin of error is z_(α/2) × SE_CI; total CI width is 2 × margin of error."
+                distinction: "Requires np̂ ≥ 10 and n(1−p̂) ≥ 10; margin of error is z_(α/2) · SE_CI and total width is 2 × margin of error."
               }
             ]
           },
@@ -1052,7 +959,8 @@
                 formula: "Z = (p̂ − p₀) / √[p₀(1 − p₀) / n]",
                 purpose: "Standardizes the difference between p̂ and H₀ under the null.",
                 whenToUse: "One- or two-sided proportion tests against a fixed p₀.",
-                vars: "p₀ = null proportion (assumed), Z ~ N(0, 1) under H₀"
+                vars: "p₀ = null proportion (assumed), Z ~ N(0, 1) under H₀",
+                distinction: "Uses null proportion p₀ in SE₀, NOT sample proportion p̂."
               }
             ]
           },
@@ -1060,14 +968,43 @@
             group: "Sample-size Planning",
             items: [
               {
-                formula: "n ≥ [z_(α/2) / E]² × p̂(1 − p̂)   |   worst case: p̂ = 0.5",
-                purpose: "Finds the minimum sample size for a target margin of error E.",
+                formula: "n ≥ (z_(α/2) / E)² · p̂(1 − p̂)  →  n ≥ (z_(α/2) / E)² · 0.25",
+                purpose: "Finds the minimum sample size for a target margin of error E = W/2.",
                 whenToUse: "Before collecting data; set p̂ = 0.5 when p is unknown.",
-                vars: "E = W / 2 (half of total CI width W); halving W requires 4× n"
+                vars: "E = W / 2 (half of total CI width W)",
+                distinction: "Halving width W requires 4× sample size. Always round UP (⌈n⌉)."
               }
             ]
           }
         ],
+        formulas: [
+          {
+            expr: "p̂ = X / n",
+            purpose: "Point Estimation",
+            whenToUse: "Calculate sample proportion from success count X in sample size n.",
+            note: "X = observed successes, n = total independent trials"
+          },
+          {
+            expr: "CI = p̂ ± z_(α/2) · √[p̂(1 − p̂) / n]",
+            purpose: "Wald Confidence Interval",
+            whenToUse: "Construct 100(1−α)% confidence interval for true proportion p.",
+            note: "z = 1.96 (95%), z = 2.576 (99%). Requires np̂ ≥ 10, n(1−p̂) ≥ 10"
+          },
+          {
+            expr: "Z = (p̂ − p₀) / √[p₀(1 − p₀) / n]",
+            purpose: "Z-Test Statistic",
+            whenToUse: "Test H₀: p = p₀ vs one-sided or two-sided alternatives.",
+            note: "Uses null proportion p₀ in SE₀, NOT sample proportion p̂"
+          },
+          {
+            expr: "n ≥ (z_(α/2) / E)² · p̂(1 − p̂)  →  n ≥ (z_(α/2) / E)² · 0.25",
+            purpose: "Sample Size Determination",
+            whenToUse: "Find minimum n for target margin of error E = W/2.",
+            note: "Use p̂ = 0.5 for worst-case bound. Halving width W requires 4× sample size. Always round UP (⌈n⌉)"
+          }
+        ],
+        relationships: "Alternates with population mean μ in the Q1 calculation slot. Same 3-step template (Estimate → CI → Test), plus a sample-size extension.",
+        demonstrate: "Compute p̂, build 95%/99% CIs, run the Z-test with exact p-value, compare α=0.05 vs 0.01, prove the 4× CI-halving multiplier, and solve for minimum n."
       },
       {
         id: "mean",
@@ -1076,19 +1013,122 @@
         janEvidence: "1 of 3 January calls (2024) + all M1 papers",
         refs: "Jan 08 '24 Q1; Feb 26 '24 Q1; Jun 06 '25 Q1; Jul 08 '24 Q1; M1 Nov '25 (×2) & Nov '26 Q1",
         why: "Direct Midterm 1-to-January link and the other half of the Q1 parametric inference pool across every documented exam session.",
-        subtopics: ["Sample mean x̄ and variance s²", "Z-interval (σ known) vs t-interval (σ unknown)", "One-sided hypothesis test & exact p-value", "Normality assumption", "Type II error β(μ₁) [weak extension]"],
-        understand: "Choosing the right reference distribution (Z vs t_(n−1)), interpreting confidence bounds, and computing Type II error β if asked as an extension.",
+        subtopics: [
+          "Sample mean x̄ and variance s²",
+          "Z-interval (σ known) vs t-interval (σ unknown)",
+          "One-sided hypothesis test & exact p-value",
+          "Normality assumption",
+          "Type II error β(μ₁) [weak extension]"
+        ],
+        subtopicGroups: [
+          { group: "Point Estimation", items: ["Sample mean x̄ = (∑xᵢ)/n", "Unbiased sample variance s² = ∑(xᵢ−x̄)²/(n−1)"] },
+          { group: "Interval Estimation & Distribution Selection", items: ["Z-interval when population σ is known", "Student's t-interval (df = n−1) when σ is unknown", "Normality assumption verification"] },
+          { group: "Hypothesis Testing & Errors", items: ["One-sided & two-sided Z/t-tests", "Exact p-value evaluation", "Type II error probability β(μ₁) & statistical power (1−β)"] }
+        ],
+        keyDefinitions: [
+          { term: "Sample Mean (x̄)", definition: "Unbiased point estimator x̄ = (∑xᵢ)/n of population mean μ." },
+          { term: "Sample Variance (s²)", definition: "Unbiased estimator s² = ∑(xᵢ−x̄)²/(n−1) using n−1 degrees of freedom." },
+          { term: "Z vs t Rule", definition: "Use standard normal Z when population standard deviation σ is known; use Student's t with df = n−1 when σ is unknown and estimated by sample s." },
+          { term: "Type II Error β(μ₁)", definition: "The probability of failing to reject H₀ when the true population mean is actually μ₁: β(μ₁) = P(Fail to reject H₀ | μ = μ₁)." },
+          { term: "Statistical Power (1−β)", definition: "Probability of correctly rejecting a false null hypothesis when true mean is μ₁." }
+        ],
+        understand: "Choosing the right reference distribution (Z vs t_(n−1)), interpreting confidence bounds, verifying distributional assumptions, and computing Type II error β if asked as an extension.",
+        understandTooltips: {
+          "Z vs t Choice": {
+            text: "Never use t when population σ is given. Only use Student's t when σ is unknown and replaced by sample standard deviation s."
+          },
+          "Normality Assumption": {
+            text: "Required for small sample sizes (n < 30). For large n (n ≥ 30), the Central Limit Theorem ensures x̄ is approximately normal regardless of population shape."
+          },
+          "Type II Error Logic": {
+            text: "β(μ₁) measures the overlap between the null distribution N(μ₀, SE²) and the true distribution N(μ₁, SE²)."
+          }
+        },
         definitions: [
-          "Type II Error β(μ₁): P(Fail to reject H₀ | true mean is μ₁).",
-          "Normality assumption: Required for small-sample t-tests and exact small-n Z-tests when σ is known."
+          "Sample Mean (x̄): Unbiased point estimator x̄ = (∑xᵢ)/n of population mean μ.",
+          "Sample Variance (s²): Unbiased estimator s² = ∑(xᵢ−x̄)²/(n−1) using n−1 degrees of freedom.",
+          "Z vs t Rule: Use standard normal Z when population standard deviation σ is known; use Student's t with df = n−1 when σ is unknown and estimated by sample s.",
+          "Type II Error β(μ₁): The probability of failing to reject H₀ when the true population mean is actually μ₁: β(μ₁) = P(Fail to reject H₀ | μ = μ₁).",
+          "Statistical Power (1−β): Probability of correctly rejecting a false null hypothesis when true mean is μ₁."
+        ],
+        formulaGroups: [
+          {
+            group: "Estimation",
+            items: [
+              {
+                formula: "x̄ = (∑ xᵢ) / n,   s² = (∑ (xᵢ − x̄)²) / (n − 1)",
+                purpose: "Calculates the sample mean and unbiased sample variance.",
+                whenToUse: "First step for mean inference from raw sample observations.",
+                vars: "xᵢ = observations, n = sample size",
+                distinction: "s² uses df = n−1 for unbiasedness."
+              }
+            ]
+          },
+          {
+            group: "Confidence Interval",
+            items: [
+              {
+                formula: "CI = x̄ ± z_(α/2) · (σ / √n)   |   CI = x̄ ± t_(n−1, α/2) · (s / √n)",
+                purpose: "Constructs a confidence interval for population mean μ.",
+                whenToUse: "When estimating a plausible range for μ.",
+                vars: "σ = population SD, s = sample SD, df = n − 1",
+                distinction: "Use Z if population σ is known; use t_(n−1) if σ is unknown."
+              }
+            ]
+          },
+          {
+            group: "Hypothesis Testing",
+            items: [
+              {
+                formula: "Z = (x̄ − μ₀) / (σ / √n)   |   T = (x̄ − μ₀) / (s / √n)",
+                purpose: "Standardizes the difference between x̄ and null mean μ₀.",
+                whenToUse: "Test H₀: μ = μ₀ (or one-sided alternatives).",
+                vars: "μ₀ = hypothesized null mean",
+                distinction: "Compare Z to z_α or T to t_(n−1, α)."
+              }
+            ]
+          },
+          {
+            group: "Type II Error Extension",
+            items: [
+              {
+                formula: "β(μ₁) = P(X̄ < x̄_crit | μ = μ₁) = P(Z < (x̄_crit − μ₁) / (σ / √n))",
+                purpose: "Computes Type II error probability for a specific true mean μ₁.",
+                whenToUse: "One-sided lower test when asked for β(μ₁).",
+                vars: "x̄_crit = μ₀ − z_α(σ/√n), μ₁ = alternative mean",
+                distinction: "First find x̄_crit under H₀, then evaluate the standard normal CDF centered at μ₁."
+              }
+            ]
+          }
         ],
         formulas: [
-          { expr: "x̄ ± z_(α/2) · (σ / √n)   |   x̄ ± t_(n−1, α/2) · (s / √n)", note: "Known σ (Z) vs estimated s (t)" },
-          { expr: "T = (x̄ − μ₀) / (s / √n) ~ t_(n−1)", note: "Use df = n − 1 when σ is unknown" },
-          { expr: "β(μ₁) = P(Fail to reject H₀ | μ = μ₁)", note: "Weak extension from Nov '26 M1" }
+          {
+            expr: "x̄ = (∑ xᵢ) / n,   s² = (∑ (xᵢ − x̄)²) / (n − 1)",
+            purpose: "Point Estimation",
+            whenToUse: "Calculate sample mean and sample variance.",
+            note: "s uses df = n−1 for unbiasedness"
+          },
+          {
+            expr: "CI = x̄ ± z_(α/2) · (σ / √n)   |   CI = x̄ ± t_(n−1, α/2) · (s / √n)",
+            purpose: "Confidence Interval for μ",
+            whenToUse: "Construct interval for μ.",
+            note: "Use Z if population σ is known; use t_(n−1) if σ is unknown"
+          },
+          {
+            expr: "Z = (x̄ − μ₀) / (σ / √n)   |   T = (x̄ − μ₀) / (s / √n)",
+            purpose: "Hypothesis Test Statistic",
+            whenToUse: "Test H₀: μ = μ₀ (or H₀: μ ≥ μ₀).",
+            note: "Compare Z to z_α or T to t_(n−1, α)"
+          },
+          {
+            expr: "β(μ₁) = P(X̄ < x̄_crit | μ = μ₁) = P(Z < (x̄_crit − μ₁) / (σ / √n))",
+            purpose: "Type II Error Probability",
+            whenToUse: "Compute β for specific true mean μ₁ under one-sided lower test.",
+            note: "First find critical sample mean x̄_crit = μ₀ − z_α(σ/√n), then evaluate standard normal CDF at μ₁"
+          }
         ],
-        relationships: "Shares the Q1 3-step structure with proportion inference. Note: Type II error β appeared only in Mid-Term1 Nov '26 Q1—never in a regular call.",
-        demonstrate: "Compute x̄ and s², choose Z vs t correctly, run a one-sided test with exact p-value, state normality, and compute β(μ₁)."
+        relationships: "Shares the Q1 3-step structure with proportion inference. Note: Type II error β appeared in Mid-Term1 Nov '26 Q1 as a special extension.",
+        demonstrate: "Compute x̄ and s², choose Z vs t correctly, run a one-sided test with exact p-value, state normality assumptions, and compute β(μ₁)."
       },
       {
         id: "robust",
@@ -1097,17 +1137,116 @@
         janEvidence: "2 of 3 January calls (2024 & 2026) + both M2 papers",
         refs: "Jan 08 '24 Q3 (MCD); Jan 12 '26 Q2 (LTS); Feb 26 '24 Q3; Feb 10 '25 Q2; Jul 8 '24 Q3; Jun 6 '25 Q3; M2 Ex. 3 & Nov '26 Q2",
         why: "Most repeated theoretical essay across the entire course—present in both 2024 and 2026 January calls, both Midterm 2 sources, and 8+ papers overall.",
-        subtopics: ["Motivation for robust methods", "MCD definition (subset h minimizing det(S_H))", "Breakdown point & efficiency trade-off", "Classical MD vs Robust RD plots", "Outlier types (vertical, good/bad leverage)", "LTS estimator & rdiag plot"],
-        understand: "Why classical mean/covariance and OLS fail under masking/swamping and leverage points, and how MCD and LTS resist them by trimming.",
+        subtopics: [
+          "Motivation for robust methods",
+          "MCD definition (subset h minimizing det(S_H))",
+          "Breakdown point & efficiency trade-off",
+          "Classical MD vs Robust RD plots",
+          "Outlier types (vertical, good/bad leverage)",
+          "LTS estimator & rdiag plot"
+        ],
+        subtopicGroups: [
+          { group: "Robust Multivariate Location & Scatter (MCD)", items: ["Motivations (masking & swamping)", "MCD objective function min det(S_H)", "Subset size h bounds ⌈(n+p+1)/2⌉ ≤ h ≤ n", "Breakdown point (~50%) vs Gaussian efficiency"] },
+          { group: "Distance Diagnostics", items: ["Classical Mahalanobis Distance MD(xᵢ)", "Robust Mahalanobis Distance RD(xᵢ)", "Distance-Distance Plot analysis"] },
+          { group: "Robust Regression (LTS) & Outlier Taxonomy", items: ["Vertical Outliers (bad in y, normal in X)", "Good Leverage Points (extreme in X, on trend)", "Bad Leverage Points (extreme in X, off trend)", "Least Trimmed Squares (LTS) min ∑ r²_((i))", "rdiag plot classification"] }
+        ],
+        keyDefinitions: [
+          { term: "Breakdown Point", definition: "Minimum fraction of contaminated observations that can push an estimator arbitrarily far (~0% for classical OLS/mean, up to ~50% for MCD/LTS)." },
+          { term: "Minimum Covariance Determinant (MCD)", definition: "Selects subset H of size h minimizing det(S_H), yielding robust location μ̂_MCD and scatter Σ̂_MCD." },
+          { term: "Least Trimmed Squares (LTS)", definition: "Robust regression estimator minimizing the sum of the h smallest squared residuals." },
+          { term: "Vertical Outlier", definition: "Extreme y with normal X predictors; affects intercept without tilting OLS slope." },
+          { term: "Good Leverage Point", definition: "Extreme in X-space while following the regression trend; improves precision without distorting slope." },
+          { term: "Bad Leverage Point", definition: "Extreme in X-space and off the regression trend; severely tilts OLS fits and distorts inference." }
+        ],
+        understand: "Why classical mean/covariance and OLS fail under contamination (breakdown point ~0%), how MCD resists multivariate outliers by subset determinant minimization, and how LTS/rdiag plots classify regression leverage points.",
+        understandTooltips: {
+          "Masking & Swamping": {
+            text: "Masking occurs when true outliers hide because they distort classical x̄ and S. Swamping occurs when clean points look like outliers due to inflated covariance."
+          },
+          "rdiag Plot": {
+            text: "Plots standardized robust residuals against robust distances RD(xᵢ). Vertical lines indicate high leverage (RD > χ² cutoff); horizontal lines indicate regression outliers."
+          },
+          "Efficiency Trade-off": {
+            text: "Choosing h ≈ 0.5n maximizes robustness (~50% breakdown point) but lowers statistical efficiency under pure normal distributions; choosing h ≈ 0.75n balances both."
+          }
+        },
         definitions: [
-          "MCD: Selects the subset H of size h (⌈(n+p+1)/2⌉ ≤ h ≤ n) whose sample covariance matrix S_H has the smallest determinant det(S_H).",
-          "Breakdown point: Smallest fraction of contamination that can push an estimator arbitrarily far (up to ~50% for MCD/LTS vs ~0% for classical/OLS).",
-          "rdiag plot: Plots standardized robust residuals vs robust Mahalanobis distances (RD) to separate vertical outliers, good leverage, and bad leverage points."
+          "Breakdown Point: The minimum fraction of contaminated observations that can cause an estimator to produce arbitrarily wrong estimates (~0% for classical OLS/mean, up to ~50% for MCD/LTS).",
+          "Minimum Covariance Determinant (MCD): Finds the subset H of size h minimizing the covariance determinant det(S_H), yielding robust location μ̂_MCD and scatter Σ̂_MCD.",
+          "Least Trimmed Squares (LTS): Robust regression estimator minimizing the sum of the h smallest squared residuals, trimming the largest n−h squared residuals.",
+          "Vertical Outlier: Observation with extreme y value but normal X predictors; affects intercept without tilting OLS slope.",
+          "Good Leverage Point: Observation extreme in X-space that follows the overall regression trend; increases estimator precision without distorting slope.",
+          "Bad Leverage Point: Observation extreme in X-space that lies off the regression trend; severely tilts the OLS fit and distorts inference."
+        ],
+        formulaGroups: [
+          {
+            group: "MCD Location & Scatter",
+            items: [
+              {
+                formula: "min_H { det(S_H) }   s.t.   |H| = h,   ⌈(n+p+1)/2⌉ ≤ h ≤ n",
+                purpose: "Defines the MCD subset selection objective.",
+                whenToUse: "Formulating robust multivariate location and scatter.",
+                vars: "H = subset of size h, S_H = sample covariance on H",
+                distinction: "h = ⌈(n+p+1)/2⌉ maximizes breakdown point to ~50%."
+              }
+            ]
+          },
+          {
+            group: "Distance Diagnostics",
+            flowNote: "Compare RD against MD on distance-distance plots to uncover masked outliers.",
+            items: [
+              {
+                formula: "MD(xᵢ) = √[(xᵢ − x̄)ᵀ S⁻¹ (xᵢ − x̄)]",
+                purpose: "Computes classical Mahalanobis distance from sample mean x̄.",
+                whenToUse: "Baseline distance check (sensitive to outliers).",
+                vars: "x̄ = classical mean, S = classical covariance",
+                distinction: "Prone to masking when leverage outliers are present."
+              },
+              {
+                formula: "RD(xᵢ) = √[(xᵢ − μ̂_MCD)ᵀ Σ̂_MCD⁻¹ (xᵢ − μ̂_MCD)]",
+                purpose: "Computes robust Mahalanobis distance using MCD estimates.",
+                whenToUse: "Detecting multivariate outliers without masking.",
+                vars: "μ̂_MCD, Σ̂_MCD = MCD location and scatter"
+              }
+            ]
+          },
+          {
+            group: "Robust Regression",
+            items: [
+              {
+                formula: "min_β { ∑ᵢ₌₁ʰ r²_((i))(β) }",
+                purpose: "Defines the LTS regression objective over trimmed residuals.",
+                whenToUse: "Fitting linear regression resistant to up to ~50% bad leverage points.",
+                vars: "r²_((i)) = ordered squared residuals r²_((1)) ≤ … ≤ r²_((n))"
+              }
+            ]
+          }
         ],
         formulas: [
-          { expr: "MD(xᵢ) = √[(xᵢ − x̄)ᵀ S⁻¹ (xᵢ − x̄)]", note: "Classical Mahalanobis distance (sensitive to outliers)" },
-          { expr: "RD(xᵢ) = √[(xᵢ − μ̂_MCD)ᵀ Σ̂_MCD⁻¹ (xᵢ − μ̂_MCD)]", note: "Robust distance using MCD estimates" },
-          { expr: "LTS: min_β Σᵢ₌₁ʰ r²_(i)(β)", note: "Minimize sum of h smallest squared residuals" }
+          {
+            expr: "min_H { det(S_H) }   s.t.   |H| = h,   ⌈(n+p+1)/2⌉ ≤ h ≤ n",
+            purpose: "MCD Objective",
+            whenToUse: "Define MCD robust location and scatter.",
+            note: "h = ⌈(n+p+1)/2⌉ maximizes breakdown point to ~50%"
+          },
+          {
+            expr: "MD(xᵢ) = √[(xᵢ − x̄)ᵀ S⁻¹ (xᵢ − x̄)]",
+            purpose: "Classical Mahalanobis Distance",
+            whenToUse: "Measure observation distance from sample mean x̄.",
+            note: "Highly sensitive to outliers (masking effect)"
+          },
+          {
+            expr: "RD(xᵢ) = √[(xᵢ − μ̂_MCD)ᵀ Σ̂_MCD⁻¹ (xᵢ − μ̂_MCD)]",
+            purpose: "Robust Mahalanobis Distance",
+            whenToUse: "Detect multivariate outliers cleanly.",
+            note: "Uses MCD location μ̂_MCD and scatter Σ̂_MCD"
+          },
+          {
+            expr: "min_β { ∑ᵢ₌₁ʰ r²_((i))(β) }",
+            purpose: "LTS Objective",
+            whenToUse: "Fit robust regression line resisting up to 50% bad leverage points.",
+            note: "r²_((i)) represents ordered squared residuals r²_((1)) ≤ ... ≤ r²_((n))"
+          }
         ],
         relationships: "Directly contrasts with MLR OLS assumptions. Note that Mid-Term2 Nov '26 Q2 reused the Jan '26 Q2 LTS prompt (recycled pool).",
         demonstrate: "Write both complete essays: (1) MCD motivation, subset h, breakdown/efficiency, MD vs RD plots; (2) Outlier taxonomy, OLS distortion, LTS definition, and rdiag interpretation."
@@ -1119,16 +1258,122 @@
         janEvidence: "Indirect (prerequisite for Jan Ridge Q2)",
         refs: "M1 Ex. 2, Nov '25 (×2), Nov '26 Q2; Jun 14 '24 Q3; Jun 6 '25 Q2; Sep 13 '24 Q2",
         why: "Strongest overall and Midterm 1 evidence, though no January paper used the verbatim OLS essay itself—it serves as the analytical base for Ridge in Jan '24.",
-        subtopics: ["Y = Xβ + ε assumptions", "Normal equations & β̂_LS derivation", "Unbiasedness E[β̂|X] = β", "Variance Var(β̂|X) = σ²(XᵀX)⁻¹", "Gauss-Markov / BLUE", "Global F-test, BIC/variable selection", "Categorical predictors (dummies)"],
+        subtopics: [
+          "Y = Xβ + ε assumptions",
+          "Normal equations & β̂_LS derivation",
+          "Unbiasedness E[β̂|X] = β",
+          "Variance Var(β̂|X) = σ²(XᵀX)⁻¹",
+          "Gauss-Markov / BLUE",
+          "Global F-test, BIC/variable selection",
+          "Categorical predictors (dummies)"
+        ],
+        subtopicGroups: [
+          { group: "Matrix Model & OLS Derivation", items: ["Model Y = Xβ + ε assumptions", "Residual Sum of Squares RSS(β) = (Y−Xβ)ᵀ(Y−Xβ)", "Normal equations XᵀX β̂ = XᵀY", "OLS Closed-Form β̂_LS = (XᵀX)⁻¹ XᵀY"] },
+          { group: "Theoretical Properties & Gauss-Markov", items: ["Conditional Unbiasedness Proof E[β̂_LS|X] = β", "Covariance Matrix Proof Var(β̂_LS|X) = σ²(XᵀX)⁻¹", "Gauss-Markov Theorem & BLUE Property"] },
+          { group: "Inference, Selection & Dummy Variables", items: ["Global F-test for overall significance (H₀: β₁=...=β_p=0)", "Automated Selection (Forward, Backward, Stepwise, BIC)", "Encoding categorical predictors via k−1 dummy variables"] }
+        ],
+        keyDefinitions: [
+          { term: "Ordinary Least Squares (OLS)", definition: "Minimizes the sum of squared vertical distances between Y and Xβ." },
+          { term: "Normal Equations", definition: "System XᵀX β̂ = XᵀY obtained by setting ∇_β RSS(β) = 0." },
+          { term: "Gauss-Markov Theorem", definition: "Under E[ε|X]=0, Var(ε|X)=σ²I_n, and full rank X, β̂_LS is BLUE." },
+          { term: "Global F-Test", definition: "Tests H₀: β₁ = β₂ = … = β_p = 0 across all predictors simultaneously." },
+          { term: "Dummy Variables", definition: "Binary 0/1 indicators for qualitative categories; k levels require k−1 dummies to avoid collinearity." }
+        ],
         understand: "Full matrix derivation from minimizing residual sum of squares (RSS) to proving unbiasedness, covariance, and BLUE, plus inference and dummy coding.",
+        understandTooltips: {
+          "Full Rank Requirement": {
+            text: "If predictors are perfectly collinear, XᵀX is singular (det(XᵀX) = 0) and cannot be inverted, breaking OLS."
+          },
+          "BLUE Meaning": {
+            text: "'Best' means minimum variance; 'Linear' means β̂ is a linear combination of Y; 'Unbiased' means E[β̂] = β."
+          },
+          "Dummy Trap": {
+            text: "Including k dummy variables plus an intercept creates perfect multicollinearity. Always omit one baseline category (use k−1 dummies)."
+          }
+        },
         definitions: [
-          "BLUE: Best Linear Unbiased Estimator (lowest variance among all linear unbiased estimators under Gauss-Markov assumptions).",
-          "Global F-test: Tests H₀: β₁ = β₂ = … = β_p = 0 simultaneously."
+          "Ordinary Least Squares (OLS): Minimizes the sum of squared vertical distances between observed Y and predicted Xβ.",
+          "Normal Equations: System of linear equations XᵀX β̂ = XᵀY obtained by setting the gradient ∂RSS/∂β to zero.",
+          "Gauss-Markov Theorem: States that under standard assumptions (E[ε|X]=0, Var(ε|X)=σ²I_n, full rank X), β̂_LS is BLUE (Best Linear Unbiased Estimator).",
+          "Global F-Test: Tests whether at least one predictor in the model has a non-zero coefficient (H₀: β₁ = β₂ = ... = β_p = 0).",
+          "Dummy Variables: Binary indicators (0 or 1) created to represent qualitative categories; a factor with k levels requires k−1 dummy variables to prevent perfect multicollinearity (dummy variable trap)."
+        ],
+        formulaGroups: [
+          {
+            group: "Estimator Derivation",
+            items: [
+              {
+                formula: "RSS(β) = (Y − Xβ)ᵀ(Y − Xβ) = YᵀY − 2βᵀXᵀY + βᵀXᵀXβ",
+                purpose: "Defines the OLS residual sum of squares in matrix form.",
+                whenToUse: "Starting point for matrix OLS derivation.",
+                vars: "X = n × (p+1) design matrix, Y = n × 1 response"
+              },
+              {
+                formula: "∂RSS/∂β = −2XᵀY + 2XᵀXβ = 0  ⇒  XᵀX β̂ = XᵀY  ⇒  β̂_LS = (XᵀX)⁻¹ XᵀY",
+                purpose: "Derives the closed-form OLS estimator from normal equations.",
+                whenToUse: "Solving for β̂_LS when X has full column rank.",
+                distinction: "Requires XᵀX to be non-singular (rank(X) = p + 1)."
+              }
+            ]
+          },
+          {
+            group: "Sampling Properties",
+            items: [
+              {
+                formula: "E[β̂_LS | X] = (XᵀX)⁻¹Xᵀ E[Xβ + ε | X] = β + (XᵀX)⁻¹Xᵀ E[ε|X] = β",
+                purpose: "Proves conditional unbiasedness of β̂_LS.",
+                whenToUse: "Verifying unbiasedness under strict exogeneity E[ε|X] = 0."
+              },
+              {
+                formula: "Var(β̂_LS | X) = (XᵀX)⁻¹Xᵀ Var(Y|X) X(XᵀX)⁻¹ = σ²(XᵀX)⁻¹",
+                purpose: "Derives the covariance matrix of β̂_LS.",
+                whenToUse: "Constructing standard errors and inference under spherical errors Var(ε|X) = σ²I_n."
+              }
+            ]
+          },
+          {
+            group: "Model Inference",
+            items: [
+              {
+                formula: "F = [(SST − SSE) / p] / [SSE / (n − p − 1)] ~ F_(p, n−p−1)",
+                purpose: "Tests overall regression significance across all p predictors.",
+                whenToUse: "Evaluating H₀: β₁ = … = β_p = 0.",
+                vars: "p = number of non-intercept predictors"
+              }
+            ]
+          }
         ],
         formulas: [
-          { expr: "RSS(β) = (Y − Xβ)ᵀ(Y − Xβ)  ⇒  XᵀXβ̂ = XᵀY", note: "Normal equations" },
-          { expr: "β̂_LS = (XᵀX)⁻¹ XᵀY", note: "Requires XᵀX invertible (full column rank)" },
-          { expr: "E[β̂_LS | X] = β,   Var(β̂_LS | X) = σ²(XᵀX)⁻¹", note: "Under E[ε|X]=0 and Var(ε|X)=σ²I" }
+          {
+            expr: "RSS(β) = (Y − Xβ)ᵀ(Y − Xβ) = YᵀY − 2βᵀXᵀY + βᵀXᵀXβ",
+            purpose: "Objective Function",
+            whenToUse: "Define OLS residual sum of squares in matrix form.",
+            note: "X is n × (p+1) design matrix, Y is n × 1 response vector"
+          },
+          {
+            expr: "∂RSS/∂β = −2XᵀY + 2XᵀXβ = 0  ⇒  XᵀX β̂ = XᵀY  ⇒  β̂_LS = (XᵀX)⁻¹ XᵀY",
+            purpose: "OLS Matrix Derivation",
+            whenToUse: "Derive OLS estimator analytically.",
+            note: "Requires XᵀX to be non-singular (full column rank rank(X) = p+1)"
+          },
+          {
+            expr: "E[β̂_LS | X] = (XᵀX)⁻¹Xᵀ E[Xβ + ε | X] = β + (XᵀX)⁻¹Xᵀ E[ε|X] = β",
+            purpose: "Unbiasedness Proof",
+            whenToUse: "Prove OLS is unbiased.",
+            note: "Holds whenever strict exogeneity E[ε|X] = 0 is satisfied"
+          },
+          {
+            expr: "Var(β̂_LS | X) = (XᵀX)⁻¹Xᵀ Var(Y|X) X(XᵀX)⁻¹ = σ²(XᵀX)⁻¹",
+            purpose: "Covariance Matrix Proof",
+            whenToUse: "Derive variance of β̂_LS.",
+            note: "Requires spherical errors Var(ε|X) = σ²I_n (homoscedasticity + no autocorrelation)"
+          },
+          {
+            expr: "F = [(SST − SSE) / p] / [SSE / (n − p − 1)] ~ F_(p, n−p−1)",
+            purpose: "Global F-Test Statistic",
+            whenToUse: "Test overall model significance H₀: β₁ = ... = β_p = 0.",
+            note: "p = number of non-intercept predictors"
+          }
         ],
         relationships: "Foundation for Ridge regression (Jan Q2) and directly contrasted with LTS in robust regression diagnostics.",
         demonstrate: "Derive β̂_LS cleanly, prove unbiasedness and variance, state BLUE, write the global F-test, outline one variable selection method, and encode a categorical predictor."
@@ -1140,15 +1385,111 @@
         janEvidence: "2 of 3 January calls (both 2024)",
         refs: "Jan 08 '24 Q2; Jan 17 '24 Q2; Jul 7 '25 Q2",
         why: "Appears in 2 of 3 January papers (both in 2024; not in Jan '26). Even without midterm coverage, it directly extends M1 OLS derivations.",
-        subtopics: ["Motivation (multicollinearity, p > n)", "Analytical derivation of β̂_Ridge", "L₂ (Ridge) vs L₁ (Lasso) penalties", "Exact zeros in Lasso", "Bias-variance trade-off vs OLS"],
+        subtopics: [
+          "Motivation (multicollinearity, p > n)",
+          "Analytical derivation of β̂_Ridge",
+          "L₂ (Ridge) vs L₁ (Lasso) penalties",
+          "Exact zeros in Lasso",
+          "Bias-variance trade-off vs OLS"
+        ],
+        subtopicGroups: [
+          { group: "Regularization Motivations", items: ["Multicollinearity mitigation", "High-dimensional data handling (p > n)", "Numerical stabilization of XᵀX"] },
+          { group: "Ridge Regression (L₂)", items: ["Penalized loss RSS + λ‖β‖₂²", "Analytical derivation β̂_Ridge = (XᵀX + λI)⁻¹ XᵀY", "Guaranteed invertibility for λ > 0"] },
+          { group: "Lasso (L₁) & Trade-off Analysis", items: ["Penalized loss RSS + λ‖β‖₁", "Sharp corner constraint geometry (L₁ diamond)", "Automatic variable selection via exact zeros", "Bias-variance trade-off vs OLS"] }
+        ],
+        keyDefinitions: [
+          { term: "Regularization", definition: "Adds a coefficient penalty to RSS to reduce variance, stabilize ill-conditioned systems, and prevent overfitting." },
+          { term: "Ridge Regression (L₂)", definition: "Minimizes RSS + λ ∑ βⱼ², shrinking coefficients smoothly without forcing exact zeros." },
+          { term: "Lasso Regression (L₁)", definition: "Minimizes RSS + λ ∑ |βⱼ|, shrinking coefficients and setting unhelpful ones to exact zero." },
+          { term: "Shrinkage Parameter (λ)", definition: "Non-negative penalty weight (λ = 0 gives OLS; λ → ∞ shrinks coefficients toward zero)." },
+          { term: "Bias-Variance Trade-off", definition: "Larger λ increases bias slightly while reducing variance more strongly, lowering test MSE." }
+        ],
         understand: "Why adding λ‖β‖₂² guarantees invertibility of (XᵀX + λI), introduces small bias, and reduces variance—plus why Lasso's L₁ geometry creates exact zeros.",
+        understandTooltips: {
+          "Why Ridge Inverts": {
+            text: "Adding λI shifts all eigenvalues of XᵀX up by λ > 0, ensuring det(XᵀX + λI) > 0 even when XᵀX is singular."
+          },
+          "L1 Geometry & Exact Zeros": {
+            text: "Lasso's constraint region has sharp corners on coordinate axes where RSS elliptical contours first touch, forcing coefficients to exactly 0."
+          },
+          "Standardization Rule": {
+            text: "Predictors must be standardized (mean 0, variance 1) before applying Ridge/Lasso penalties so results don't depend on measurement scales."
+          }
+        },
         definitions: [
-          "Ridge (L₂): Penalizes squared coefficients, shrinking them continuously toward zero.",
-          "Lasso (L₁): Penalizes absolute coefficients, forcing unhelpful coefficients to exact zero (sparsity / variable selection)."
+          "Regularization: Technique adding a penalty on coefficient magnitude to RSS to prevent overfitting, stabilize ill-conditioned matrix inversion, and reduce prediction variance.",
+          "Ridge Regression (L₂): Minimizes RSS + λ ∑ βⱼ², shrinking coefficients smoothly toward zero without setting any exactly to zero.",
+          "Lasso Regression (L₁): Minimizes RSS + λ ∑ |βⱼ|, shrinking coefficients and setting unhelpful ones to exact zero (performing subset selection).",
+          "Shrinkage Parameter (λ): Non-negative tuning parameter controlling penalty strength; λ = 0 yields OLS, while λ → ∞ shrinks coefficients to zero.",
+          "Bias-Variance Trade-off in Regularization: As λ increases, model bias increases slightly, but variance drops rapidly, leading to lower total test MSE."
+        ],
+        formulaGroups: [
+          {
+            group: "Penalized Objectives",
+            items: [
+              {
+                formula: "Q_Ridge(β) = (Y − Xβ)ᵀ(Y − Xβ) + λ βᵀβ",
+                purpose: "Defines the L₂-penalized Ridge regression objective.",
+                whenToUse: "Regularizing collinear or high-dimensional linear models.",
+                vars: "λ ≥ 0 = shrinkage parameter"
+              },
+              {
+                formula: "Q_Lasso(β) = (Y − Xβ)ᵀ(Y − Xβ) + λ ∑ⱼ₌₁ᵖ |βⱼ|",
+                purpose: "Defines the L₁-penalized Lasso regression objective.",
+                whenToUse: "Simultaneous shrinkage and sparse variable selection.",
+                distinction: "No closed-form matrix formula due to non-differentiability at zero."
+              }
+            ]
+          },
+          {
+            group: "Closed-Form Ridge Solution",
+            flowNote: "Extends the OLS normal equations by adding λI before inverting.",
+            items: [
+              {
+                formula: "∂Q/∂β = −2XᵀY + 2XᵀXβ + 2λβ = 0  ⇒  (XᵀX + λI) β̂ = XᵀY  ⇒  β̂_Ridge = (XᵀX + λI)⁻¹ XᵀY",
+                purpose: "Derives the closed-form Ridge estimator analytically.",
+                whenToUse: "Computing Ridge estimates for fixed λ > 0.",
+                distinction: "(XᵀX + λI) is strictly positive definite and invertible for any λ > 0."
+              }
+            ]
+          },
+          {
+            group: "Bias & Variance",
+            items: [
+              {
+                formula: "Bias(β̂_Ridge) = −λ(XᵀX + λI)⁻¹ β,   Var(β̂_Ridge|X) = σ² (XᵀX + λI)⁻¹ XᵀX (XᵀX + λI)⁻¹",
+                purpose: "Expresses Ridge bias and variance relative to OLS.",
+                whenToUse: "Comparing estimator accuracy under collinearity.",
+                distinction: "Variance is strictly smaller than OLS variance for λ > 0."
+              }
+            ]
+          }
         ],
         formulas: [
-          { expr: "min_β { (Y − Xβ)ᵀ(Y − Xβ) + λβᵀβ }", note: "λ ≥ 0 controls shrinkage strength" },
-          { expr: "β̂_Ridge = (XᵀX + λI)⁻¹ XᵀY", note: "Closed-form solution; invertible for λ > 0" }
+          {
+            expr: "Q_Ridge(β) = (Y − Xβ)ᵀ(Y − Xβ) + λ βᵀβ",
+            purpose: "Ridge Objective Function",
+            whenToUse: "Formulate L₂ penalized regression loss.",
+            note: "λ ≥ 0 is the tuning parameter"
+          },
+          {
+            expr: "∂Q/∂β = −2XᵀY + 2XᵀXβ + 2λβ = 0  ⇒  (XᵀX + λI) β̂ = XᵀY  ⇒  β̂_Ridge = (XᵀX + λI)⁻¹ XᵀY",
+            purpose: "Ridge Matrix Derivation",
+            whenToUse: "Derive closed-form Ridge estimator analytically.",
+            note: "(XᵀX + λI) is strictly positive definite and invertible for any λ > 0"
+          },
+          {
+            expr: "Q_Lasso(β) = (Y − Xβ)ᵀ(Y − Xβ) + λ ∑ⱼ₌₁ᵖ |βⱼ|",
+            purpose: "Lasso Objective Function",
+            whenToUse: "Formulate L₁ penalized regression loss.",
+            note: "No closed-form matrix solution due to absolute value non-differentiability at zero"
+          },
+          {
+            expr: "Bias(β̂_Ridge) = −λ(XᵀX + λI)⁻¹ β,   Var(β̂_Ridge|X) = σ² (XᵀX + λI)⁻¹ XᵀX (XᵀX + λI)⁻¹",
+            purpose: "Ridge Bias & Variance",
+            whenToUse: "Analyze trade-off relative to OLS.",
+            note: "Variance is strictly smaller than OLS variance for λ > 0"
+          }
         ],
         relationships: "Extends MLR OLS matrix derivation; connects directly to cross-validation (choosing λ) and the bias-variance trade-off.",
         demonstrate: "Derive β̂_Ridge step-by-step via matrix calculus, compare L₂ vs L₁ including sparsity, and explain the bias-variance trade-off against OLS."
@@ -1160,15 +1501,104 @@
         janEvidence: "2 of 3 January calls (2024 & 2026)",
         refs: "Jan 17 '24 Q3 (GMM/EM); Jan 12 '26 Q3 (k-means); Feb 10 '25 Q3 (k-means); Jul 9 '26 Q3 (GMM/Trimmed EM)",
         why: "Filled the Q3 slot in 2 of 3 January papers across both 2024 and 2026—note that neither algorithm appears in documented midterms.",
-        subtopics: ["GMM density & soft clustering", "EM: E-step responsibilities & M-step updates", "GMM outlier sensitivity & Trimmed EM", "k-means WCSS objective & algorithm", "Local convergence proof", "Selecting k"],
+        subtopics: [
+          "GMM density & soft clustering",
+          "EM: E-step responsibilities & M-step updates",
+          "GMM outlier sensitivity & Trimmed EM",
+          "k-means WCSS objective & algorithm",
+          "Local convergence proof",
+          "Selecting k"
+        ],
+        subtopicGroups: [
+          { group: "Gaussian Mixture Models (GMM) & EM", items: ["Density formulation p(x) = ∑ π_k N(x|μ_k, Σ_k)", "Soft assignment responsibilities γ_ik", "EM algorithm: E-step (expectations) & M-step (maximization)", "Outlier sensitivity & Trimmed EM"] },
+          { group: "Hard Clustering (k-Means)", items: ["Within-Cluster Sum of Squares (WCSS) objective", "Alternating assignment and centroid update steps", "Monotonic convergence to local minimum proof", "Selecting optimal k (Elbow method & Silhouette)"] }
+        ],
+        keyDefinitions: [
+          { term: "Gaussian Mixture Model (GMM)", definition: "Generative model assuming data comes from a weighted mixture of K Gaussian components." },
+          { term: "Expectation-Maximization (EM)", definition: "Iterative likelihood-maximization algorithm alternating soft assignments and parameter updates." },
+          { term: "Soft vs Hard Clustering", definition: "GMM assigns posterior weights γ_ik; k-means assigns each observation to a single cluster." },
+          { term: "WCSS", definition: "Total within-cluster sum of squared Euclidean distances to cluster centroids." },
+          { term: "Trimmed EM", definition: "Robust EM variant trimming low-density observations to limit outlier distortion." }
+        ],
         understand: "Soft probabilistic clustering (GMM/EM) vs hard geometric clustering (k-means), and why alternating optimization guarantees convergence to a local optimum.",
+        understandTooltips: {
+          "k-Means Convergence Proof": {
+            text: "1. Assignment step minimizes WCSS over cluster partition for fixed centroids. 2. Update step minimizes WCSS over centroids for fixed partition. 3. Since WCSS ≥ 0 and partition space is finite, alternating steps monotonically decrease WCSS to a local minimum."
+          },
+          "Initialization Sensitivity": {
+            text: "Both k-means and GMM/EM depend on initial cluster assignments and can get trapped in local optima; run multiple random restarts (e.g. k-means++)."
+          },
+          "Selecting k": {
+            text: "Plot WCSS vs k and look for the 'elbow', or maximize average Silhouette width."
+          }
+        },
         definitions: [
-          "GMM: Models data as a weighted sum of K Gaussian densities with mixing proportions π_k.",
-          "k-means WCSS: Total within-cluster sum of squared Euclidean distances to cluster centroids μ_k."
+          "Gaussian Mixture Model (GMM): Generative model assuming data comes from a mixture of K Gaussian distributions with mixing weights π_k.",
+          "Expectation-Maximization (EM): Iterative optimization algorithm finding maximum likelihood estimates in latent-variable models.",
+          "Soft vs Hard Clustering: Soft clustering (GMM) assigns posterior probabilities γ_ik of belonging to each cluster; hard clustering (k-means) assigns each point deterministically to a single cluster.",
+          "Within-Cluster Sum of Squares (WCSS): Total squared Euclidean distance from observations to their assigned cluster centroid.",
+          "Trimmed EM: Robust variant of EM trimming a fraction α of low-density observations to prevent outliers from distorting cluster parameters."
+        ],
+        formulaGroups: [
+          {
+            group: "GMM & EM Updates",
+            flowNote: "E-step computes soft responsibilities γ_ik; M-step updates π_k, μ_k, and Σ_k.",
+            items: [
+              {
+                formula: "p(x) = ∑ₖ₌₁ᴷ πₖ · N(x | μₖ, Σₖ)   s.t.   ∑ₖ πₖ = 1,   πₖ ≥ 0",
+                purpose: "Defines the finite Gaussian mixture density.",
+                whenToUse: "Modeling multi-modal or elliptical cluster distributions.",
+                vars: "π_k = mixing weight, N(x | μ_k, Σ_k) = component density"
+              },
+              {
+                formula: "γ_ik = [π_k · N(x_i | μ_k, Σ_k)] / [∑_j π_j · N(x_i | μ_j, Σ_j)]",
+                purpose: "Computes E-step posterior responsibilities.",
+                whenToUse: "Assigning soft membership weights for point i to cluster k."
+              },
+              {
+                formula: "μ_k = (∑_i γ_ik x_i) / (∑_i γ_ik),   π_k = (∑_i γ_ik) / n",
+                purpose: "Updates GMM parameters in the M-step.",
+                whenToUse: "Re-estimating means and weights from responsibilities."
+              }
+            ]
+          },
+          {
+            group: "k-Means Objective",
+            items: [
+              {
+                formula: "WCSS = ∑ₖ₌₁ᴷ ∑_{i ∈ C_k} ‖xᵢ − μₖ‖²",
+                purpose: "Defines the hard-clustering sum of squared error objective.",
+                whenToUse: "Evaluating k-means partitions and local-convergence proofs.",
+                vars: "C_k = cluster k, μ_k = centroid of C_k"
+              }
+            ]
+          }
         ],
         formulas: [
-          { expr: "p(x) = Σ_k π_k · N(x | μ_k, Σ_k)", note: "GMM mixture density (Σ_k π_k = 1)" },
-          { expr: "WCSS = Σ_k Σ_(i∈C_k) ‖xᵢ − μ_k‖²", note: "Monotonically decreases each E/M-like step" }
+          {
+            expr: "p(x) = ∑ₖ₌₁ᴷ πₖ · N(x | μₖ, Σₖ)   s.t.   ∑ₖ πₖ = 1,   πₖ ≥ 0",
+            purpose: "GMM Mixture Density",
+            whenToUse: "Define GMM density.",
+            note: "N(x|μ_k, Σ_k) is multivariate Gaussian component density"
+          },
+          {
+            expr: "γ_ik = [π_k · N(x_i | μ_k, Σ_k)] / [∑_j π_j · N(x_j | μ_j, Σ_j)]",
+            purpose: "E-step Responsibility",
+            whenToUse: "Compute soft posterior probability point i belongs to cluster k.",
+            note: "Used in M-step to update μ_k, Σ_k, and π_k"
+          },
+          {
+            expr: "μ_k = (∑_i γ_ik x_i) / (∑_i γ_ik),   π_k = (∑_i γ_ik) / n",
+            purpose: "M-step Parameter Update",
+            whenToUse: "Update cluster parameters in GMM.",
+            note: "Re-estimates parameters using soft weights"
+          },
+          {
+            expr: "WCSS = ∑ₖ₌₁ᴷ ∑_{i ∈ C_k} ‖xᵢ − μₖ‖²",
+            purpose: "k-Means Objective",
+            whenToUse: "Formulate hard clustering loss function.",
+            note: "μ_k = (1/|C_k|) ∑_{i ∈ C_k} x_i is cluster centroid"
+          }
         ],
         relationships: "Both are Q3 clustering essays. Trimmed EM (Jul '26) bridges GMM with robust statistics. Note the LTS + k-means Q2–Q3 pairing in both Feb '25 and Jan '26.",
         demonstrate: "Write GMM density and E/M-step concepts, explain outlier sensitivity, state k-means WCSS + local convergence proof, and explain how to select k."
@@ -1180,14 +1610,106 @@
         janEvidence: "0 January calls",
         refs: "Feb 26 '24 Q2; Jun 4 '26 (Q2 or Q3 conflict); Jul 9 '26 Q2",
         why: "Three non-January calls share a near-identical ~9-part guided essay, but it has no documented January or midterm appearance.",
-        subtopics: ["Applications & assumptions (normality, shared Σ)", "Bayes classifier rule", "p = 1 discriminant score", "Evaluation metrics", "Supervised vs unsupervised", "Overfitting", "QDA vs LDA"],
+        subtopics: [
+          "Applications & assumptions (normality, shared Σ)",
+          "Bayes classifier rule",
+          "p = 1 discriminant score",
+          "Evaluation metrics",
+          "Supervised vs unsupervised",
+          "Overfitting",
+          "QDA vs LDA"
+        ],
+        subtopicGroups: [
+          { group: "Classification Foundations & Bayes Rule", items: ["Supervised learning context (known class labels)", "Bayes Decision Rule argmax_k P(Y=k|X=x)", "Prior probabilities π_k & class-conditional densities f_k(x)"] },
+          { group: "Linear Discriminant Analysis (LDA)", items: ["Assumptions: Multivariate normality N(μ_k, Σ) & common covariance Σ", "1D Discriminant Score δ_k(x) = x(μ_k/σ²) − μ_k²/(2σ²) + log(π_k)", "Linear decision boundaries"] },
+          { group: "Quadratic Discriminant Analysis (QDA) & Evaluation", items: ["QDA assumption: Class-specific covariance matrices Σ_k", "Quadratic decision boundaries & parameter explosion", "Overfitting risks & bias-variance trade-off", "Confusion matrix, Accuracy, Precision, Recall, ROC-AUC"] }
+        ],
+        keyDefinitions: [
+          { term: "Bayes Classifier", definition: "Assigns x to the class k maximizing posterior probability P(Y = k | X = x)." },
+          { term: "LDA", definition: "Gaussian classifier assuming a shared covariance matrix Σ across classes." },
+          { term: "QDA", definition: "Gaussian classifier allowing class-specific covariance matrices Σ_k." },
+          { term: "Discriminant Score δ_k(x)", definition: "Class-specific log-posterior score used to rank candidate classes." },
+          { term: "Overfitting", definition: "Excessive boundary flexibility (e.g., QDA in small n) fitting training noise rather than test signal." }
+        ],
         understand: "How Bayes' rule yields linear boundaries under common covariance (LDA) and quadratic boundaries under class-specific covariance (QDA).",
+        understandTooltips: {
+          "Why LDA Boundaries are Linear": {
+            text: "In the log-ratio log[P(Y=k|X=x) / P(Y=j|X=x)], the quadratic term xᵀ Σ⁻¹ x is identical for both classes under common Σ and subtracts out completely."
+          },
+          "LDA vs QDA Parameter Count": {
+            text: "LDA estimates K p-dimensional means and 1 shared p×p covariance matrix. QDA estimates K separate p×p covariance matrices, requiring K p(p+1)/2 parameters (risk of overfitting when n is small)."
+          },
+          "Supervised vs Unsupervised": {
+            text: "LDA/QDA require known class labels Y during training, unlike GMM/k-means which discover latent clusters."
+          }
+        },
         definitions: [
-          "Bayes classifier: Assigns x to the class k with the highest posterior probability P(Y = k | X = x).",
-          "LDA vs QDA: Shared Σ (lower variance, linear boundaries) vs class-specific Σ_k (more flexible, quadratic boundaries)."
+          "Bayes Classifier: Optimal classifier assigning an observation to the class k with highest posterior probability P(Y=k|X=x).",
+          "Linear Discriminant Analysis (LDA): Supervised classification model assuming class-conditional Gaussian distributions with a shared covariance matrix Σ.",
+          "Quadratic Discriminant Analysis (QDA): Relaxes LDA's shared covariance assumption, allowing distinct Σ_k per class, producing quadratic decision boundaries.",
+          "Discriminant Score δ_k(x): Linear or quadratic function evaluated for each class k; x is assigned to the class maximizing δ_k(x).",
+          "Overfitting in Classification: Occurs when a flexible model (like QDA with many predictors) fits noise in the training set, performing poorly on unseen test data."
+        ],
+        formulaGroups: [
+          {
+            group: "Posterior Rule",
+            items: [
+              {
+                formula: "P(Y = k | X = x) = [π_k f_k(x)] / [∑_j π_j f_j(x)]",
+                purpose: "Computes posterior class probability via Bayes' rule.",
+                whenToUse: "Deriving optimal classification rules from priors and class densities.",
+                vars: "π_k = prior P(Y=k), f_k(x) = class-conditional density"
+              }
+            ]
+          },
+          {
+            group: "Discriminant Functions",
+            flowNote: "Equal Σ cancels quadratic terms in x, yielding linear boundaries in LDA.",
+            items: [
+              {
+                formula: "δ_k(x) = x · (μ_k / σ²) − (μ_k² / 2σ²) + log(π_k)",
+                purpose: "Computes the 1D LDA discriminant score (p = 1).",
+                whenToUse: "Classifying univariate observations under shared variance σ²."
+              },
+              {
+                formula: "δ_k(x) = xᵀ Σ⁻¹ μ_k − ½ μ_kᵀ Σ⁻¹ μ_k + log(π_k)",
+                purpose: "Computes the multivariate LDA discriminant score.",
+                whenToUse: "Classifying p-dimensional observations with shared Σ."
+              },
+              {
+                formula: "δ_k(x) = −½ log|Σ_k| − ½ (x − μ_k)ᵀ Σ_k⁻¹ (x − μ_k) + log(π_k)",
+                purpose: "Computes the QDA discriminant score.",
+                whenToUse: "Classifying when each class has a distinct covariance Σ_k.",
+                distinction: "Retains quadratic terms in x, increasing variance for small n."
+              }
+            ]
+          }
         ],
         formulas: [
-          { expr: "δ_k(x) = x · (μ_k / σ²) − (μ_k² / 2σ²) + log(π_k)", note: "1D (p = 1) LDA discriminant score" }
+          {
+            expr: "P(Y = k | X = x) = [π_k f_k(x)] / [∑_j π_j f_j(x)]",
+            purpose: "Bayes Rule for Classification",
+            whenToUse: "Compute posterior class probability.",
+            note: "π_k = P(Y=k) is prior, f_k(x) is class density"
+          },
+          {
+            expr: "δ_k(x) = x · (μ_k / σ²) − (μ_k² / 2σ²) + log(π_k)",
+            purpose: "1D LDA Discriminant Score (p = 1)",
+            whenToUse: "Classify 1D observation x into class k.",
+            note: "Linear in x because quadratic x² terms cancel out due to shared σ²"
+          },
+          {
+            expr: "δ_k(x) = xᵀ Σ⁻¹ μ_k − ½ μ_kᵀ Σ⁻¹ μ_k + log(π_k)",
+            purpose: "Multivariate LDA Score",
+            whenToUse: "Classify p-dimensional observation x.",
+            note: "Decision boundary δ_k(x) = δ_j(x) is a linear hyperplane"
+          },
+          {
+            expr: "δ_k(x) = −½ log|Σ_k| − ½ (x − μ_k)ᵀ Σ_k⁻¹ (x − μ_k) + log(π_k)",
+            purpose: "QDA Discriminant Score",
+            whenToUse: "Classify when covariance matrices Σ_k differ across classes.",
+            note: "Contains quadratic xᵀ Σ_k⁻¹ x term"
+          }
         ],
         relationships: "Contrasts with unsupervised clustering (GMM/k-means) because class labels are known during training.",
         demonstrate: "Answer all 9 parts of the guided essay cleanly, including the p = 1 discriminant function and LDA vs QDA trade-off."
@@ -1199,14 +1721,92 @@
         janEvidence: "0 standalone January calls (indirect via Ridge)",
         refs: "Jun 14 '24 Q2; Jun 4 '26 Q2; Jul '25 Q3 / Sep '24 Q3 (conflict); Notes 17/12 Ex. 2",
         why: "No standalone January appearance, but bias-variance is tested directly inside the Ridge essay.",
-        subtopics: ["Expected test error decomposition", "Validation set vs K-fold vs LOOCV", "Flexibility vs interpretability"],
+        subtopics: [
+          "Expected test error decomposition",
+          "Validation set vs K-fold vs LOOCV",
+          "Flexibility vs interpretability"
+        ],
+        subtopicGroups: [
+          { group: "Error Decomposition & Model Complexity", items: ["Expected test MSE decomposition", "Squared Bias, Variance & Irreducible Error σ²_ε", "Model flexibility vs interpretability trade-off"] },
+          { group: "Resampling Methods", items: ["Validation Set approach (split ratio & high variance)", "K-Fold Cross-Validation (balanced CV_K)", "Leave-One-Out Cross-Validation (LOOCV: K = n)", "LOOCV computational shortcut for OLS"] }
+        ],
+        keyDefinitions: [
+          { term: "Bias", definition: "Error from approximating a complex data-generating process with a simpler model." },
+          { term: "Variance", definition: "Sensitivity of f̂ to fluctuations across different training samples." },
+          { term: "Irreducible Error (σ²_ε)", definition: "Unavoidable noise floor in Y = f(X) + ε." },
+          { term: "Validation Set", definition: "Single train/validation split; fast but sensitive to split variance." },
+          { term: "K-Fold CV", definition: "Averages MSE across K held-out folds (K−1 used for training)." },
+          { term: "LOOCV", definition: "Special case K = n; low bias per fold but higher variance across folds." }
+        ],
         understand: "Why training error underestimates test error and how resampling estimates out-of-sample performance.",
+        understandTooltips: {
+          "Training vs Test Error": {
+            text: "Training MSE monotonically decreases as model flexibility increases, but Test MSE forms a U-shape due to overfitting."
+          },
+          "LOOCV vs K-Fold Bias-Variance": {
+            text: "LOOCV has lower bias (trains on n−1 points) but higher variance because training sets overlap heavily (highly correlated outputs). K-fold (K=5 or 10) provides better test error estimates."
+          },
+          "LOOCV Fast Computation": {
+            text: "For linear regression, LOOCV error can be calculated from a single OLS fit using leverage scores h_ii without re-fitting n times."
+          }
+        },
         definitions: [
-          "LOOCV: K-fold CV with K = n; nearly unbiased for test error but higher variance across folds.",
-          "Bias-Variance Decomposition: E[(y₀ − f̂(x₀))²] = Var(f̂(x₀)) + [Bias(f̂(x₀))]² + Var(ε)."
+          "Bias: The error introduced by approximating a real-world complex problem with a simplified model.",
+          "Variance: The amount by which the estimated function f̂ would change if trained on a different training dataset.",
+          "Irreducible Error (σ²_ε): Unavoidable noise in the true data-generating process Y = f(X) + ε that cannot be eliminated by any model.",
+          "Validation Set Approach: Randomly splitting data into training and test sets; simple but highly variable depending on split.",
+          "K-Fold Cross-Validation: Dividing data into K equal folds, training on K−1 folds and evaluating on the remaining fold, averaged across all K iterations.",
+          "Leave-One-Out Cross-Validation (LOOCV): K-fold CV with K = n; evaluates each observation individually against a model fit on the other n−1 observations."
+        ],
+        formulaGroups: [
+          {
+            group: "Error Decomposition",
+            items: [
+              {
+                formula: "E[(y₀ − f̂(x₀))²] = Var(f̂(x₀)) + [Bias(f̂(x₀))]² + σ²_ε",
+                purpose: "Decomposes expected test MSE into variance, squared bias, and noise.",
+                whenToUse: "Explaining overfitting and model-complexity trade-offs.",
+                vars: "σ²_ε = irreducible error floor"
+              }
+            ]
+          },
+          {
+            group: "Cross-Validation Estimators",
+            items: [
+              {
+                formula: "CV_K = (1 / K) ∑ₖ₌₁ᴷ MSE_k",
+                purpose: "Estimates out-of-sample MSE across K folds.",
+                whenToUse: "Tuning hyperparameters (e.g., λ) or comparing models.",
+                vars: "K = fold count (commonly 5 or 10)"
+              },
+              {
+                formula: "CV_LOO = (1 / n) ∑ᵢ₌₁ⁿ [ (y_i − ŷ_i) / (1 − h_ii) ]²",
+                purpose: "Computes exact LOOCV MSE for OLS from one fit.",
+                whenToUse: "Avoiding n separate OLS refits in linear regression.",
+                vars: "h_ii = diagonal leverage from H = X(XᵀX)⁻¹Xᵀ"
+              }
+            ]
+          }
         ],
         formulas: [
-          { expr: "Test MSE = Var(f̂) + [Bias(f̂)]² + σ²_ε", note: "Irreducible error σ²_ε sets the floor" }
+          {
+            expr: "E[(y₀ − f̂(x₀))²] = Var(f̂(x₀)) + [Bias(f̂(x₀))]² + σ²_ε",
+            purpose: "Expected Test MSE Decomposition",
+            whenToUse: "Analyze generalization error components.",
+            note: "Irreducible error σ²_ε sets theoretical minimum error floor"
+          },
+          {
+            expr: "CV_K = (1 / K) ∑ₖ₌₁ᴷ MSE_k",
+            purpose: "K-Fold CV Error Estimate",
+            whenToUse: "Estimate test MSE using K folds (e.g. K = 5 or 10).",
+            note: "Balances computational efficiency, bias, and variance"
+          },
+          {
+            expr: "CV_LOO = (1 / n) ∑ᵢ₌₁ⁿ [ (y_i − ŷ_i) / (1 − h_ii) ]²",
+            purpose: "LOOCV Shortcut for OLS",
+            whenToUse: "Compute LOOCV error for linear regression instantly.",
+            note: "h_ii is leverage value from hat matrix H = X(XᵀX)⁻¹Xᵀ; requires fitting OLS only once"
+          }
         ],
         relationships: "Directly supports Ridge/Lasso penalty tuning (λ) and LDA vs QDA complexity comparison.",
         demonstrate: "Decompose expected test error, compare validation set / K-fold / LOOCV, and discuss flexibility vs interpretability."
@@ -1218,14 +1818,91 @@
         janEvidence: "0 January calls",
         refs: "Jul 8 '24 Q2 (PCA/PCR); Feb 10 '26 Q3 (FA); Dec 18 '25 R Note",
         why: "Only one written exam paper each (non-January). Study only after Very High and High tiers are solid.",
-        subtopics: ["PCA objective & PCR limits", "FA latent structure", "Eigenvalue > 1 & Scree plot", "Varimax rotation", "FA vs PCA"],
+        subtopics: [
+          "PCA objective & PCR limits",
+          "FA latent structure",
+          "Eigenvalue > 1 & Scree plot",
+          "Varimax rotation",
+          "FA vs PCA"
+        ],
+        subtopicGroups: [
+          { group: "Principal Component Analysis (PCA) & PCR", items: ["Variance maximization objective", "Eigen-decomposition of sample covariance/correlation matrix", "Principal Component Regression (PCR) & limitation (unsupervised PC extraction)"] },
+          { group: "Factor Analysis (FA)", items: ["Latent factor model X = μ + LF + ε", "Common factors F vs unique errors ε", "Factor loadings L & communalities"] },
+          { group: "Factor Selection & Rotation", items: ["Kaiser rule (Eigenvalue > 1)", "Scree plot elbow criterion", "Varimax orthogonal rotation for interpretability", "Fundamental differences: PCA vs FA"] }
+        ],
+        keyDefinitions: [
+          { term: "PCA", definition: "Unsupervised projection onto orthogonal directions maximizing variance." },
+          { term: "PCR", definition: "OLS regression on leading principal components rather than raw predictors." },
+          { term: "Factor Analysis (FA)", definition: "Latent-factor model explaining correlations via common factors plus unique errors." },
+          { term: "Scree Plot", definition: "Ordered eigenvalue plot used to spot the elbow cutoff." },
+          { term: "Varimax Rotation", definition: "Orthogonal rotation maximizing squared-loading variance for simpler interpretation." }
+        ],
         understand: "Difference between variance-maximizing components (PCA) and latent common-factor modeling (FA).",
+        understandTooltips: {
+          "PCR Limitation": {
+            text: "PCA identifies directions of high predictor variance without considering response Y. Thus, the top PCs are not guaranteed to be predictive of Y."
+          },
+          "PCA vs FA Core Difference": {
+            text: "PCA explains TOTAL variance (diagonal + off-diagonal of Σ) using exact linear combinations. FA explains COMMON COVARIANCE (off-diagonal only) using latent random variables."
+          },
+          "Kaiser Rule": {
+            text: "Retain components/factors with eigenvalues λ_j > 1 when analyzing standardized variables (correlation matrix)."
+          }
+        },
         definitions: [
-          "Varimax rotation: Orthogonal rotation that simplifies factor loadings so variables load strongly on fewer factors.",
-          "Scree plot: Plots eigenvalues in descending order to pick the number of components/factors at the elbow."
+          "Principal Component Analysis (PCA): Unsupervised technique finding orthogonal linear combinations of predictors that maximize variance explained.",
+          "Principal Component Regression (PCR): Regression strategy fitting OLS using the first M principal components instead of raw predictors.",
+          "Factor Analysis (FA): Latent variable model assuming observed variables are linear combinations of unobserved common factors plus unique error terms.",
+          "Scree Plot: Graphical plot of eigenvalues in descending order used to identify the 'elbow' cutoff for factor/component retention.",
+          "Varimax Rotation: Orthogonal matrix rotation maximizing the variance of squared factor loadings, simplifying factor interpretation (high loadings on few variables)."
+        ],
+        formulaGroups: [
+          {
+            group: "PCA Components & Variance",
+            items: [
+              {
+                formula: "Z_m = ∑ⱼ₌₁ᵖ ϕ_jm X_j   s.t.   ∑ⱼ₌₁ᵖ ϕ_jm² = 1",
+                purpose: "Defines the m-th principal component score.",
+                whenToUse: "Projecting standardized or centered predictors onto loadings ϕ_m."
+              },
+              {
+                formula: "Var(Z_1) = λ_1,   Total Variance = ∑ⱼ₌₁ᵖ λ_j",
+                purpose: "Relates component variances to covariance eigenvalues.",
+                whenToUse: "Computing explained variance ratios (λ_j / ∑λ_k)."
+              }
+            ]
+          },
+          {
+            group: "Factor Analysis Model",
+            items: [
+              {
+                formula: "X = μ + L F + ε   ⇒   Σ = L Lᵀ + Ψ",
+                purpose: "Specifies the latent factor covariance structure.",
+                whenToUse: "Modeling shared covariance across observed variables.",
+                vars: "L = loadings, F = common factors, Ψ = diagonal unique variances"
+              }
+            ]
+          }
         ],
         formulas: [
-          { expr: "X = μ + L F + ε", note: "FA model: loadings L, latent factors F, unique errors ε" }
+          {
+            expr: "Z_m = ∑ⱼ₌₁ᵖ ϕ_jm X_j   s.t.   ∑ⱼ₌₁ᵖ ϕ_jm² = 1",
+            purpose: "Principal Component Formula",
+            whenToUse: "Define m-th principal component score.",
+            note: "Loading vector ϕ_m is the m-th eigenvector of sample covariance matrix S"
+          },
+          {
+            expr: "Var(Z_1) = λ_1,   Total Variance = ∑ⱼ₌₁ᵖ λ_j",
+            purpose: "PCA Variance Explained",
+            whenToUse: "Calculate proportion of variance explained.",
+            note: "λ_j is j-th eigenvalue of S (λ₁ ≥ λ₂ ≥ ... ≥ λ_p)"
+          },
+          {
+            expr: "X = μ + L F + ε   ⇒   Σ = L Lᵀ + Ψ",
+            purpose: "Factor Analysis Model",
+            whenToUse: "Formulate latent factor structure.",
+            note: "L is p×m loading matrix, F ~ N(0, I_m) are common factors, Ψ is diagonal error covariance"
+          }
         ],
         relationships: "Dimensionality reduction alternative to variable selection (Lasso / BIC) in high-dimensional data.",
         demonstrate: "State PCA/PCR objectives and limits, FA structure, factor selection rules, Varimax rotation, and FA vs PCA."
