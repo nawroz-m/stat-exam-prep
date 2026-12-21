@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,7 +29,11 @@
       --radius: 12px;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -36,6 +41,7 @@
       color: var(--text);
       line-height: 1.5;
     }
+
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -44,10 +50,12 @@
       z-index: 20;
       padding: 12px 16px 0;
     }
+
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
     }
+
     .title-row {
       display: flex;
       flex-wrap: wrap;
@@ -56,11 +64,13 @@
       gap: 8px;
       margin-bottom: 10px;
     }
+
     .title-row h1 {
       margin: 0;
       font-size: 1.2rem;
       letter-spacing: -0.01em;
     }
+
     .pill-meta {
       font-size: 0.78rem;
       color: var(--muted);
@@ -69,12 +79,14 @@
       border-radius: 999px;
       border: 1px solid var(--border);
     }
+
     nav {
       display: flex;
       gap: 4px;
       overflow-x: auto;
       padding-bottom: 1px;
     }
+
     nav button {
       border: none;
       background: transparent;
@@ -87,18 +99,30 @@
       white-space: nowrap;
       transition: color 0.15s, border-color 0.15s;
     }
-    nav button:hover { color: var(--text); }
+
+    nav button:hover {
+      color: var(--text);
+    }
+
     nav button.active {
       color: var(--accent);
       border-bottom-color: var(--accent);
     }
+
     main {
       max-width: 1120px;
       margin: 0 auto;
       padding: 20px 16px 60px;
     }
-    .section { display: none; }
-    .section.active { display: block; }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -110,7 +134,9 @@
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
-    .toolbar input, .toolbar select {
+
+    .toolbar input,
+    .toolbar select {
       padding: 8px 11px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -118,12 +144,17 @@
       background: #fff;
       color: var(--text);
     }
-    .toolbar input { flex: 1 1 220px; }
+
+    .toolbar input {
+      flex: 1 1 220px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 14px;
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -131,9 +162,22 @@
       padding: 16px;
       box-shadow: var(--shadow);
     }
-    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
-    .card p { margin: 6px 0; font-size: 0.92rem; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+
+    .card p {
+      margin: 6px 0;
+      font-size: 0.92rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
     .badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -144,14 +188,55 @@
       letter-spacing: 0.03em;
       margin-right: 6px;
     }
-    .b-vh { background: var(--vh-bg); color: var(--vh); border: 1px solid #fecaca; }
-    .b-h  { background: var(--h-bg);  color: var(--h);  border: 1px solid #fed7aa; }
-    .b-m  { background: var(--m-bg);  color: var(--m);  border: 1px solid #99f6e4; }
-    .b-l  { background: var(--l-bg);  color: var(--l);  border: 1px solid #cbd5e1; }
-    .b-past { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .b-ai   { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
-    .b-ok   { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; }
-    .b-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+
+    .b-vh {
+      background: var(--vh-bg);
+      color: var(--vh);
+      border: 1px solid #fecaca;
+    }
+
+    .b-h {
+      background: var(--h-bg);
+      color: var(--h);
+      border: 1px solid #fed7aa;
+    }
+
+    .b-m {
+      background: var(--m-bg);
+      color: var(--m);
+      border: 1px solid #99f6e4;
+    }
+
+    .b-l {
+      background: var(--l-bg);
+      color: var(--l);
+      border: 1px solid #cbd5e1;
+    }
+
+    .b-past {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .b-ai {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+
+    .b-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+    }
+
+    .b-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
     .formula-box {
       background: #f8fafc;
       border-left: 3px solid var(--accent);
@@ -162,6 +247,7 @@
       margin: 8px 0;
       overflow-x: auto;
     }
+
     details.topic-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -170,6 +256,7 @@
       box-shadow: var(--shadow);
       overflow: hidden;
     }
+
     details.topic-card summary {
       padding: 14px 16px;
       cursor: pointer;
@@ -181,20 +268,33 @@
       gap: 8px;
       font-weight: 650;
     }
-    details.topic-card summary::-webkit-details-marker { display: none; }
+
+    details.topic-card summary::-webkit-details-marker {
+      display: none;
+    }
+
     .topic-body {
       padding: 0 16px 16px;
       border-top: 1px solid var(--border);
       font-size: 0.92rem;
     }
+
     .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
       margin-top: 10px;
     }
-    ul.compact { margin: 6px 0; padding-left: 18px; }
-    ul.compact li { margin-bottom: 4px; }
+
+    ul.compact {
+      margin: 6px 0;
+      padding-left: 18px;
+    }
+
+    ul.compact li {
+      margin-bottom: 4px;
+    }
+
     .q-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -203,6 +303,7 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
+
     .q-header {
       display: flex;
       flex-wrap: wrap;
@@ -211,6 +312,7 @@
       gap: 8px;
       margin-bottom: 8px;
     }
+
     .q-actions {
       display: flex;
       flex-wrap: wrap;
@@ -218,6 +320,7 @@
       gap: 8px;
       margin-top: 12px;
     }
+
     .btn {
       padding: 7px 12px;
       border-radius: 8px;
@@ -228,15 +331,33 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn:hover { background: var(--bg); }
+
+    .btn:hover {
+      background: var(--bg);
+    }
+
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
     }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-ok.active { background: var(--ok-bg); color: var(--ok); border-color: #86efac; }
-    .btn-warn.active { background: var(--warn-bg); color: var(--warn); border-color: #fcd34d; }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-ok.active {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: #86efac;
+    }
+
+    .btn-warn.active {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: #fcd34d;
+    }
+
     .answer-panel {
       margin-top: 12px;
       padding: 12px 14px;
@@ -246,7 +367,11 @@
       display: none;
       font-size: 0.9rem;
     }
-    .answer-panel.open { display: block; }
+
+    .answer-panel.open {
+      display: block;
+    }
+
     .callout {
       background: var(--warn-bg);
       border: 1px solid #fde68a;
@@ -255,6 +380,7 @@
       margin-top: 16px;
       font-size: 0.89rem;
     }
+
     .flashcard {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -268,9 +394,24 @@
       box-shadow: var(--shadow);
       transition: transform 0.12s, border-color 0.12s;
     }
-    .flashcard:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .fc-side { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
-    .fc-text { font-size: 0.94rem; margin: 10px 0; }
+
+    .flashcard:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .fc-side {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .fc-text {
+      font-size: 0.94rem;
+      margin: 10px 0;
+    }
+
     .prog-bar {
       width: 100%;
       height: 10px;
@@ -279,11 +420,13 @@
       overflow: hidden;
       margin: 6px 0;
     }
+
     .prog-fill {
       height: 100%;
       background: var(--accent);
       transition: width 0.25s;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -293,12 +436,19 @@
       overflow: hidden;
       box-shadow: var(--shadow);
     }
-    th, td {
+
+    th,
+    td {
       padding: 10px 12px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
-    th { background: #f8fafc; font-weight: 650; }
+
+    th {
+      background: #f8fafc;
+      font-weight: 650;
+    }
+
     .status-select {
       padding: 5px 8px;
       border-radius: 6px;
@@ -306,7 +456,7 @@
       font-size: 0.82rem;
       background: #fff;
     }
-    
+
     .info-tip {
       position: relative;
       display: inline;
@@ -316,6 +466,7 @@
       cursor: pointer;
       user-select: none;
     }
+
     /* Invisible hover bridge so moving from ⓘ to the popup never drops hover */
     .info-tip::before {
       content: "";
@@ -326,11 +477,13 @@
       height: 12px;
       display: none;
     }
+
     .info-tip.is-open::before,
     .info-tip:hover::before,
     .info-tip:focus-within::before {
       display: block;
     }
+
     .info-tip-panel {
       display: none;
       position: fixed;
@@ -353,14 +506,17 @@
       -webkit-user-select: text;
       text-align: left;
     }
+
     .info-tip.is-open .info-tip-panel,
     .info-tip:hover .info-tip-panel,
     .info-tip:focus-within .info-tip-panel {
       display: block;
     }
+
     .info-tip-text {
       display: block;
     }
+
     .info-tip-formula {
       display: block;
       margin-top: 8px;
@@ -371,8 +527,185 @@
       color: #e2e8f0;
       word-break: break-word;
     }
+
+
+    .subtopic-groups {
+      margin: 6px 0 10px;
+      padding-left: 18px;
+    }
+
+    .subtopic-groups li {
+      margin-bottom: 3px;
+    }
+
+    details.subtopics-collapse {
+      margin: 6px 0 10px;
+    }
+
+    details.subtopics-collapse>summary {
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 650;
+      color: var(--text);
+      user-select: none;
+    }
+
+    details.subtopics-collapse>summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.subtopics-collapse>summary::before {
+      content: "▸";
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+    }
+
+    details.subtopics-collapse[open]>summary::before {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
+
+    details.subtopics-collapse>summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .def-list {
+      margin: 6px 0 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .def-list li {
+      margin-bottom: 6px;
+    }
+
+    .formula-group {
+      margin-bottom: 10px;
+    }
+
+    .formula-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
+
+    .formula-flow {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    /* .formula-item {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+    }
+
+    .formula-expr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      overflow-x: auto;
+    }
+
+    .formula-meta {
+      margin-top: 4px;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .formula-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    } */
+
+    .formula-item {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+
+    .formula-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .formula-toggle:hover {
+      background: rgba(37, 99, 235, 0.05);
+    }
+
+    .formula-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .formula-expr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      overflow-x: auto;
+      flex: 1 1 auto;
+    }
+
+    .formula-chevron {
+      flex: 0 0 auto;
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+    }
+
+    .formula-toggle[aria-expanded="true"] .formula-chevron {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
+
+    .formula-details {
+      display: none;
+      padding: 0 11px 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .formula-details.open {
+      display: block;
+    }
+
+    .formula-detail-row {
+      margin-top: 5px;
+    }
+
+    .formula-detail-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
   </style>
 </head>
+
 <body>
   <header>
     <div class="header-inner">
@@ -391,15 +724,16 @@
   </header>
 
   <main>
-     <!-- A. Knowledge map -->
+    <!-- A. Knowledge map -->
     <section id="overview" class="section active">
       <div class="card" style="margin-bottom:16px;">
         <h3>Knowledge map</h3>
 
-        <img src="afos_exam_knowledge_map_v2.svg" alt="Knowledge map diagram" style="width:100%;border-radius:var(--radius);box-shadow:var(--shadow);" />
+        <img src="afos_exam_knowledge_map_v2.svg" alt="Knowledge map diagram"
+          style="width:100%;border-radius:var(--radius);box-shadow:var(--shadow);" />
       </div>
 
-      
+
       </div>
     </section>
 
@@ -407,8 +741,15 @@
     <section id="overview" class="section active">
       <div class="card" style="margin-bottom:16px;">
         <h3>Blueprint &amp; Historical Scope</h3>
-        <p>Based on 21 documented papers (2024–2026), written exams use a <strong>3-question modular structure</strong>: <strong>Q1</strong> parametric inference calculation (mean &mu; or proportion <em>p</em>), <strong>Q2</strong> regression/regularization/classification/model-selection theory, and <strong>Q3</strong> robust statistics, clustering/mixture models, or dimensionality reduction.</p>
-        <p class="muted"><strong>January sample note:</strong> Only three January papers exist in the source analyses (<code>Jan 08 '24</code>, <code>Jan 17 '24</code>, <code>Jan 12 '26</code>; no <code>Jan '25</code> paper). Both 2024 calls count as one year for cross-year weighting. Patterns reflect historical recurrence—not guaranteed predictions or numeric probabilities.</p>
+        <p>Based on 21 documented papers (2024–2026), written exams use a <strong>3-question modular structure</strong>:
+          <strong>Q1</strong> parametric inference calculation (mean &mu; or proportion <em>p</em>), <strong>Q2</strong>
+          regression/regularization/classification/model-selection theory, and <strong>Q3</strong> robust statistics,
+          clustering/mixture models, or dimensionality reduction.
+        </p>
+        <p class="muted"><strong>January sample note:</strong> Only three January papers exist in the source analyses
+          (<code>Jan 08 '24</code>, <code>Jan 17 '24</code>, <code>Jan 12 '26</code>; no <code>Jan '25</code> paper).
+          Both 2024 calls count as one year for cross-year weighting. Patterns reflect historical recurrence—not
+          guaranteed predictions or numeric probabilities.</p>
       </div>
 
       <div id="overviewGrid" class="grid"></div>
@@ -416,13 +757,18 @@
       <div class="callout">
         <strong>Evidence Gaps &amp; Unresolved Discrepancies (Flagged from Source Comparison)</strong>
         <ul class="compact">
-          <li><strong>No January 2025 paper:</strong> The context contains 2024 and 2026 January papers, but no 2025 January session paper exists; recency trends rely on Feb 10 '25 and Jan 12 '26.</li>
+          <li><strong>No January 2025 paper:</strong> The context contains 2024 and 2026 January papers, but no 2025
+            January session paper exists; recency trends rely on Feb 10 '25 and Jan 12 '26.</li>
           <li><strong>Jun 4 '26 LDA slot conflict:</strong> Cited as Q2 in one source summary and Q3 in the other.</li>
           <li><strong>Cross-Validation conflict:</strong> One source cites Jul '25 Q3; the other cites Sep '24 Q3.</li>
           <li><strong>Jul 7 '25 Q1 (proportion):</strong> Listed in only one analysis; treat as unconfirmed.</li>
-          <li><strong>Jun 4 '26 Q1 dataset (<em>n</em>=200, <em>X</em>=118):</strong> Matches <code>Notes 17/12</code> identically.</li>
+          <li><strong>Jun 4 '26 Q1 dataset (<em>n</em>=200, <em>X</em>=118):</strong> Matches <code>Notes 17/12</code>
+            identically.</li>
           <li><strong>Mid-Term2 Nov '26 Q1 &amp; Q3:</strong> Contents are not documented in either analysis.</li>
-          <li><strong>R Code Practicals &amp; Type II error (&beta;):</strong> R scripts and output diagnostics (<code>ltsReg</code>, <code>mclust</code>, <code>fa</code>) appear in tutoring session notes (15 June 2026, 06 July 2026), whereas written exam papers focus on formal derivations and parametric calculations. &beta; appears once in Mid-Term1 Nov '26 Q1.</li>
+          <li><strong>R Code Practicals &amp; Type II error (&beta;):</strong> R scripts and output diagnostics
+            (<code>ltsReg</code>, <code>mclust</code>, <code>fa</code>) appear in tutoring session notes (15 June 2026,
+            06 July 2026), whereas written exam papers focus on formal derivations and parametric calculations. &beta;
+            appears once in Mid-Term1 Nov '26 Q1.</li>
         </ul>
       </div>
     </section>
@@ -446,7 +792,9 @@
     <section id="practice" class="section">
       <div class="toolbar">
         <input id="qSearch" type="search" placeholder="Search questions, sessions, methods..." />
-        <select id="qTopicFilter"><option value="all">All Topics</option></select>
+        <select id="qTopicFilter">
+          <option value="all">All Topics</option>
+        </select>
         <select id="qSourceFilter">
           <option value="all">Past + AI Practice</option>
           <option value="past">Past Exam Only</option>
@@ -471,21 +819,37 @@
         <div class="card">
           <h3>Easily Confused Concepts</h3>
           <ul class="compact">
-            <li><strong>Z-interval vs. t-interval:</strong> Use Z when population &sigma; is known (or large-<em>n</em> proportion); use t<sub>n&minus;1</sub> when &sigma; is unknown and estimated by sample <em>s</em>.</li>
-            <li><strong>Good vs. Bad Leverage Point:</strong> Good leverage is extreme in <em>X</em>-space but follows the regression trend (high RD, small residual); bad leverage is extreme in <em>X</em>-space <em>and</em> pulls the OLS line (high RD, large residual).</li>
-            <li><strong>Ridge (L<sub>2</sub>) vs. Lasso (L<sub>1</sub>):</strong> Ridge shrinks coefficients smoothly toward 0 (never exactly 0) and handles multicollinearity; Lasso sets unhelpful coefficients to exact 0 (variable selection).</li>
-            <li><strong>LDA vs. QDA:</strong> LDA assumes a shared covariance matrix &Sigma; (linear boundaries); QDA allows class-specific &Sigma;<sub>k</sub> (quadratic boundaries, higher variance).</li>
-            <li><strong>PCA vs. Factor Analysis:</strong> PCA extracts orthogonal components maximizing total variance; FA models observed variables via latent common factors + unique error terms.</li>
+            <li><strong>Z-interval vs. t-interval:</strong> Use Z when population &sigma; is known (or large-<em>n</em>
+              proportion); use t<sub>n&minus;1</sub> when &sigma; is unknown and estimated by sample <em>s</em>.</li>
+            <li><strong>Good vs. Bad Leverage Point:</strong> Good leverage is extreme in <em>X</em>-space but follows
+              the regression trend (high RD, small residual); bad leverage is extreme in <em>X</em>-space <em>and</em>
+              pulls the OLS line (high RD, large residual).</li>
+            <li><strong>Ridge (L<sub>2</sub>) vs. Lasso (L<sub>1</sub>):</strong> Ridge shrinks coefficients smoothly
+              toward 0 (never exactly 0) and handles multicollinearity; Lasso sets unhelpful coefficients to exact 0
+              (variable selection).</li>
+            <li><strong>LDA vs. QDA:</strong> LDA assumes a shared covariance matrix &Sigma; (linear boundaries); QDA
+              allows class-specific &Sigma;<sub>k</sub> (quadratic boundaries, higher variance).</li>
+            <li><strong>PCA vs. Factor Analysis:</strong> PCA extracts orthogonal components maximizing total variance;
+              FA models observed variables via latent common factors + unique error terms.</li>
           </ul>
         </div>
         <div class="card">
           <h3>Common Calculation Mistakes</h3>
           <ul class="compact">
-            <li><strong>CI Width vs. Margin of Error:</strong> Margin of error is <em>ME = z&middot;SE</em>; full CI width is <em>W = 2&middot;ME</em>. Mixing them up changes <em>n</em> by a factor of 4.</li>
-            <li><strong>Halving CI Width:</strong> Because <em>SE &prop; 1/&radic;n</em>, halving the width requires <strong>4&times;</strong> the sample size, not 2&times;.</li>
-            <li><strong>Variance vs. SD:</strong> Read carefully whether the prompt gives &sigma;&sup2; or &sigma; (and <em>s</em>&sup2; vs. <em>s</em>) before dividing by &radic;<em>n</em>.</li>
-            <li><strong>Forgetting the Worst-Case <em>p&#770;</em>:</strong> For sample-size bounds independent of <em>p&#770;</em>, set <em>p&#770; = 0.5</em> so <em>p&#770;(1&minus;p&#770;) = 0.25</em> maximizes variance.</li>
-            <li><strong>Significance Level Shift:</strong> Always compare the p-value against <em>both</em> &alpha; = 0.05 and &alpha; = 0.01 if asked whether the decision changes.</li>
+            <li><strong>CI Width vs. Margin of Error:</strong> Margin of error is <em>ME = z&middot;SE</em>; full CI
+              width is <em>W = 2&middot;ME</em>. Mixing them up changes <em>n</em> by a factor of 4.</li>
+            <li><strong>Halving CI Width:</strong> Because <em>SE &prop; 1/&radic;n</em>, halving the width requires
+              <strong>4&times;</strong> the sample size, not 2&times;.
+            </li>
+            <li><strong>Variance vs. SD:</strong> Read carefully whether the prompt gives &sigma;&sup2; or &sigma; (and
+              <em>s</em>&sup2; vs. <em>s</em>) before dividing by &radic;<em>n</em>.
+            </li>
+            <li><strong>Forgetting the Worst-Case <em>p&#770;</em>:</strong> For sample-size bounds independent of
+              <em>p&#770;</em>, set <em>p&#770; = 0.5</em> so <em>p&#770;(1&minus;p&#770;) = 0.25</em> maximizes
+              variance.
+            </li>
+            <li><strong>Significance Level Shift:</strong> Always compare the p-value against <em>both</em> &alpha; =
+              0.05 and &alpha; = 0.01 if asked whether the decision changes.</li>
           </ul>
         </div>
       </div>
@@ -500,12 +864,16 @@
         <div class="card">
           <h3>Overall Topic Mastery</h3>
           <div id="overallTopicText" class="muted">0 / 0 Mastered</div>
-          <div class="prog-bar"><div id="overallTopicBar" class="prog-fill" style="width:0%"></div></div>
+          <div class="prog-bar">
+            <div id="overallTopicBar" class="prog-fill" style="width:0%"></div>
+          </div>
         </div>
         <div class="card">
           <h3>Overall Question Practice</h3>
           <div id="overallQText" class="muted">0 / 0 Correct</div>
-          <div class="prog-bar"><div id="overallQBar" class="prog-fill" style="width:0%;background:#15803d;"></div></div>
+          <div class="prog-bar">
+            <div id="overallQBar" class="prog-fill" style="width:0%;background:#15803d;"></div>
+          </div>
         </div>
         <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
           <div>
@@ -549,17 +917,31 @@
         refs: "Jan 17 '24 Q1; Jan 12 '26 Q1; Feb '25/'26 Q1; Jun '24/'26 Q1; Jul '26 Q1; Notes 17/12 Ex. 1",
         why: "Q1 has been parametric inference in every documented January call (across both 2024 and 2026), and 2 of the 3 Januaries tested proportion p—even though midterms emphasize mean μ.",
         subtopics: ["Sample proportion p̂ = X/n", "Wald CI (95% and 99%)", "One-/two-sided Z-test & p-value", "α = 0.05 vs 0.01 decision check", "4× rule for halving CI width", "Worst-case sample size (p̂ = 0.5)"],
+
+        subtopicGroups: [
+          { group: "Estimation", items: ["Sample proportion", "95% and 99% Wald CIs"] },
+          { group: "Hypothesis Testing", items: ["One- and two-sided Z-tests", "p-values", "α = 0.05 vs. 0.01"] },
+          { group: "Precision", items: ["Margin of error", "CI width", "4× rule"] },
+          { group: "Planning", items: ["Worst-case proportion", "minimum sample size"] }
+        ],
+        keyDefinitions: [
+          { term: "Standard error", definition: "Estimated spread of the sampling distribution of p̂." },
+          { term: "Significance level (α)", definition: "Maximum probability of rejecting a true null hypothesis H₀." },
+          { term: "p-value", definition: "Probability of observing data at least as extreme as the sample assuming H₀ is true." },
+          { term: "Margin of error", definition: "Half the width of a confidence interval; the maximum expected estimation offset." }
+        ],
+
         understand: "How to move smoothly from binary counts (X out of n) to a point estimate, Wald confidence interval, Z-test conclusion, and sample-size planning.",
         understandTooltips: {
-  "Point Estimate": {
-    text: "The proportion of successes observed in the sample.",
-    formula: "p̂ = X / n"
-  },
+          "Point Estimate": {
+            text: "The proportion of successes observed in the sample.",
+            formula: "p̂ = X / n"
+          },
 
-  "Wald Confidence Interval": {
-    text: "An approximate confidence interval for the population proportion p, calculated around the sample proportion p̂.",
-    formula: "p̂ ± z₍α/₂₎ · √[p̂(1 − p̂) / n]",
-    extra: `
+          "Wald Confidence Interval": {
+            text: "An approximate confidence interval for the population proportion p, calculated around the sample proportion p̂.",
+            formula: "p̂ ± z₍α/₂₎ · √[p̂(1 − p̂) / n]",
+            extra: `
       <strong>Standard Error (SE):</strong><br>
       SE = √[p̂(1 − p̂) / n]
       <br><br>
@@ -568,84 +950,124 @@
       95% CI: z₍α/₂₎ = 1.96<br>
       99% CI: z₍α/₂₎ = 2.576
     `
-  },
+          },
 
-  "Z-test Conclusion": {
-    text: "Determine whether the sample provides sufficient evidence to reject the hypothesized population proportion p₀.",
-    formula: `
-      <strong>Z-test statistic:</strong><br>
-      Z = (p̂ − p₀) / √[p₀(1 − p₀) / n]
-      <br><br>
-      <strong>Under H₀:</strong><br>
-      Z ≈ N(0, 1)
-    `,
-    extra: `
-      <strong>A. P-value Approach</strong><br>
-      Compare the p-value with the significance level α.
-      <br><br>
-      p-value ≤ α → <strong>Reject H₀</strong><br>
-      (Statistically significant)
-      <br><br>
-      p-value > α → <strong>Fail to reject H₀</strong><br>
-      (Not statistically significant)
-      <br><br>
+          "Z-test Conclusion": {
+            text: "Determine whether the sample provides sufficient evidence to reject the hypothesized population proportion p₀.",
+            formula: `
+            <strong>Z-test statistic:</strong><br>
+            Z = (p̂ − p₀) / √[p₀(1 − p₀) / n]
+            <br><br>
+            <strong>Under H₀:</strong><br>
+            Z ≈ N(0, 1)
+          `,
+            extra: `
+            <strong>A. P-value Approach</strong><br>
+            Compare the p-value with the significance level α.
+            <br><br>
+            p-value ≤ α → <strong>Reject H₀</strong><br>
+            (Statistically significant)
+            <br><br>
+            p-value > α → <strong>Fail to reject H₀</strong><br>
+            (Not statistically significant)
+            <br><br>
 
-      <strong>B. Critical Value Approach</strong><br>
-      Compare the observed statistic Zₒᵦₛ with the critical value.
-      <br><br>
+            <strong>B. Critical Value Approach</strong><br>
+            Compare the observed statistic Zₒᵦₛ with the critical value.
+            <br><br>
 
-      <strong>Upper-tailed test:</strong><br>
-      H₁: p > p₀<br>
-      Reject H₀ if Zₒᵦₛ ≥ z₍α₎.
-      <br><br>
+            <strong>Upper-tailed test:</strong><br>
+            H₁: p > p₀<br>
+            Reject H₀ if Zₒᵦₛ ≥ z₍α₎.
+            <br><br>
 
-      <strong>Lower-tailed test:</strong><br>
-      H₁: p < p₀<br>
-      Reject H₀ if Zₒᵦₛ ≤ −z₍α₎.
-      <br><br>
+            <strong>Lower-tailed test:</strong><br>
+            H₁: p < p₀<br>
+            Reject H₀ if Zₒᵦₛ ≤ −z₍α₎.
+            <br><br>
 
-      <strong>Two-tailed test:</strong><br>
-      H₁: p ≠ p₀<br>
-      Reject H₀ if |Zₒᵦₛ| ≥ z₍α/₂₎.
-    `
-  },
+            <strong>Two-tailed test:</strong><br>
+            H₁: p ≠ p₀<br>
+            Reject H₀ if |Zₒᵦₛ| ≥ z₍α/₂₎.
+          `
+          },
 
-  // "Sample-size Planning": {
-  //   text: "Calculate the minimum sample size needed to achieve a target margin of error E. Use p̂ = 0.5 when the population proportion is unknown (worst-case scenario).",
-  //   formula: "n ≥ z₍α/₂₎² · p̂(1 − p̂) / E²"
-  // }
-  "Sample-size Planning": {
-  text: "Determine the minimum sample size needed to achieve a desired margin of error E at a given confidence level.",
-  formula: `
-    <strong>General formula:</strong><br>
-    n ≥ [z₍α/₂₎ / E]² · p̂(1 − p̂)
-    <br><br>
-    <strong>Worst-case formula (p̂ = 0.5):</strong><br>
-    n ≥ z₍α/₂₎² / (4E²)
-  `,
-  extra: `
-    <strong>Key exam rules:</strong><br>
-    • <strong>Margin of Error:</strong> E = z₍α/₂₎ · √[p̂(1 − p̂) / n]<br>
-    • <strong>Unknown proportion:</strong> Use p̂ = 0.5 (maximum variance = 0.25).<br>
-    • <strong>4× rule:</strong> Halving E requires 4× the sample size.<br>
-    • <strong>CI width:</strong> W = 2E.<br>
-    • <strong>Rounding:</strong> Always round n up to the next integer (⌈n⌉).<br>
-    • Higher confidence level → larger required sample size.
-  `
-},
-},
-        definitions: [
-          "Wald CI: Asymptotic normal confidence interval for p based on p̂: p̂ ± z_(α/2) · √[p̂(1 − p̂) / n].",
-          "Worst-case p̂ = 0.5: Maximizes variance p̂(1 − p̂) = 0.25, guaranteeing the CI width bound holds for any true p."
-        ],
+          "Sample-size Planning": {
+            text: "Determine the minimum sample size needed to achieve a desired margin of error E at a given confidence level.",
+            formula: `
+          <strong>General formula:</strong><br>
+          n ≥ [z₍α/₂₎ / E]² · p̂(1 − p̂)
+          <br><br>
+          <strong>Worst-case formula (p̂ = 0.5):</strong><br>
+          n ≥ z₍α/₂₎² / (4E²)
+        `,
+            extra: `
+          <strong>Key exam rules:</strong><br>
+          • <strong>Margin of Error:</strong> E = z₍α/₂₎ · √[p̂(1 − p̂) / n]<br>
+          • <strong>Unknown proportion:</strong> Use p̂ = 0.5 (maximum variance = 0.25).<br>
+          • <strong>4× rule:</strong> Halving E requires 4× the sample size.<br>
+          • <strong>CI width:</strong> W = 2E.<br>
+          • <strong>Rounding:</strong> Always round n up to the next integer (⌈n⌉).<br>
+          • Higher confidence level → larger required sample size.
+        `
+          },
+        },
         formulas: [
           { expr: "p̂ = X / n", note: "X = successes, n = sample size" },
           { expr: "CI = p̂ ± z_(α/2) · √[p̂(1 − p̂) / n]", note: "z = 1.96 (95%), z = 2.576 (99%)" },
           { expr: "Z = (p̂ − p₀) / √[p₀(1 − p₀) / n]", note: "Null proportion p₀ used in test SE under H₀" },
           { expr: "n ≥ (z_(α/2) / (W/2))² · p̂(1 − p̂)  →  4× to halve width W", note: "Full width W = 2 × margin of error" }
         ],
-        relationships: "Alternates with population mean μ in the Q1 calculation slot. Same 3-step template (Estimate → CI → Test), plus a sample-size extension.",
-        demonstrate: "Compute p̂, build 95%/99% CIs, run the Z-test with exact p-value, compare α=0.05 vs 0.01, prove the 4× CI-halving multiplier, and solve for minimum n."
+
+        formulaGroups: [
+          {
+            group: "Estimation",
+            items: [
+              {
+                formula: "p̂ = X / n",
+                purpose: "Calculates the sample proportion of successes.",
+                whenToUse: "First step for any binary survey or count dataset.",
+                vars: "X = successes, n = sample size"
+              }
+            ]
+          },
+          {
+            group: "Confidence Interval",
+            flowNote: "Uses SE_CI = √[p̂(1 − p̂) / n] from the sample estimate p̂ (not p₀).",
+            items: [
+              {
+                formula: "p̂ ± z_(α/2) × √[p̂(1 − p̂) / n]",
+                purpose: "Constructs an asymptotic Wald confidence interval for p.",
+                whenToUse: "When estimating a plausible range for p with large n.",
+                vars: "z_(α/2) = 1.96 (95%), 2.576 (99%)",
+                distinction: "Margin of error is z_(α/2) × SE_CI; total CI width is 2 × margin of error."
+              }
+            ]
+          },
+          {
+            group: "Hypothesis Testing",
+            flowNote: "Unlike the CI, the test standard error uses the assumed null value p₀.",
+            items: [
+              {
+                formula: "Z = (p̂ − p₀) / √[p₀(1 − p₀) / n]",
+                purpose: "Standardizes the difference between p̂ and H₀ under the null.",
+                whenToUse: "One- or two-sided proportion tests against a fixed p₀.",
+                vars: "p₀ = null proportion (assumed), Z ~ N(0, 1) under H₀"
+              }
+            ]
+          },
+          {
+            group: "Sample-size Planning",
+            items: [
+              {
+                formula: "n ≥ [z_(α/2) / E]² × p̂(1 − p̂)   |   worst case: p̂ = 0.5",
+                purpose: "Finds the minimum sample size for a target margin of error E.",
+                whenToUse: "Before collecting data; set p̂ = 0.5 when p is unknown.",
+                vars: "E = W / 2 (half of total CI width W); halving W requires 4× n"
+              }
+            ]
+          }
+        ],
       },
       {
         id: "mean",
@@ -1041,7 +1463,7 @@
       qTopicFilter.appendChild(opt);
     });
 
-    
+
     // Understand Text with Tooltips (inline-safe markup)
     function renderUnderstandText(topic) {
       window.addEventListener("scroll", e => {
@@ -1074,7 +1496,7 @@
         const extraHtml = entry.extra
           ? `<span class="info-tip-formula">${entry.extra}</span>`
           : "";
-        
+
         return (
           `${match}<span class="info-tip" tabindex="0" role="button" aria-expanded="false" ` +
           `aria-label="${safeText}">ⓘ` +
@@ -1084,6 +1506,88 @@
         );
       });
     }
+
+    function renderSubtopics(topic) {
+      let bodyHtml = "";
+      if (Array.isArray(topic.subtopicGroups) && topic.subtopicGroups.length) {
+        const rows = topic.subtopicGroups
+          .filter(g => g && typeof g.group === "string" && Array.isArray(g.items) && g.items.length)
+          .map(g => `<li><strong>${g.group}:</strong> ${g.items.join(", ")}.</li>`)
+          .join("");
+        if (rows) bodyHtml = `<ul class="subtopic-groups">${rows}</ul>`;
+      } else {
+        const items = topic.subtopics || [];
+        if (!items.length) return "";
+        bodyHtml = `<p style="margin:6px 0 0;">${items.join(" · ")}</p>`;
+      }
+      if (!bodyHtml) return "";
+      return `
+        <details class="subtopics-collapse">
+          <summary>Subtopics</summary>
+          ${bodyHtml}
+        </details>
+      `;
+    }
+
+    function renderKeyDefinitions(topic) {
+      if (Array.isArray(topic.keyDefinitions) && topic.keyDefinitions.length) {
+        return `<ul class="class="subtopic-groups"">${topic.keyDefinitions
+          .filter(d => d && (d.term || d.definition))
+          .map(d => `<li><strong>${d.term}:</strong> ${d.definition}</li>`)
+          .join("")
+          }</ul>`;
+      }
+      return `<ul class="compact">${(topic?.definitions || []).map(d => {
+        const idx = d.indexOf(":");
+        if (idx === -1) return `<li>${d}</li>`;
+        return `<li><strong>${d.slice(0, idx)}:</strong>${d.slice(idx + 1)}</li>`;
+      }).join("")
+        }</ul>`;
+    }
+    function renderEssentialFormulas(topic) {
+      function buildExpandableItem(formulaText, detailRows) {
+        const rowsHtml = detailRows
+          .filter(r => r && r.value)
+          .map(r => `<div class="formula-detail-row"><strong>${r.label}:</strong> ${r.value}</div>`)
+          .join("");
+        return `
+          <div class="formula-item">
+            <button type="button" class="formula-toggle" aria-expanded="false">
+              <span class="formula-expr">${formulaText || ""}</span>
+              <span class="formula-chevron" aria-hidden="true">▸</span>
+            </button>
+            <div class="formula-details">${rowsHtml}</div>
+          </div>
+        `;
+      }
+
+      if (Array.isArray(topic.formulaGroups) && topic.formulaGroups.length) {
+        const html = topic.formulaGroups
+          .filter(g => g && Array.isArray(g.items) && g.items.length)
+          .map(g => {
+            const itemsHtml = g.items.map(item => buildExpandableItem(item.formula, [
+              { label: "Purpose", value: item.purpose },
+              { label: "When to use", value: item.whenToUse },
+              { label: "Variables", value: item.vars },
+              { label: "Note", value: item.distinction }
+            ])).join("");
+            return `
+              <div class="formula-group">
+                ${g.group ? `<div class="formula-group-title">${g.group}</div>` : ""}
+                ${g.flowNote ? `<div class="formula-flow">${g.flowNote}</div>` : ""}
+                ${itemsHtml}
+              </div>
+            `;
+          }).join("");
+        if (html) return html;
+      }
+
+      return (topic.formulas || [])
+        .map(f => buildExpandableItem(f.expr, [
+          { label: "Note", value: f.note }
+        ]))
+        .join("");
+    }
     // Topics Render
     function renderTopics() {
       const q = document.getElementById("topicSearch").value.toLowerCase();
@@ -1092,7 +1596,13 @@
       container.innerHTML = "";
       TOPICS.filter(t => {
         const matchP = pf === "all" || t.priority === pf;
-        const text = (t.title + " " + t.subtopics.join(" ") + " " + t.understand + " " + t.refs).toLowerCase();
+        const text = (
+          t.title + " " +
+          (t.subtopics || []).join(" ") + " " +
+          (t.subtopicGroups || []).flatMap(g => g.items || []).join(" ") + " " +
+          (t.understand || "") + " " +
+          t.refs
+        ).toLowerCase();
         return matchP && (!q || text.includes(q));
       }).forEach(t => {
         const st = state.topics[t.id] || "Not Started";
@@ -1105,26 +1615,24 @@
           </summary>
           <div class="topic-body">
             <div class="two-col">
+              
               <div>
-
-                <p><strong>What to understand:</strong> ${renderUnderstandText(t)}</p>
-                <p><strong>Subtopics:</strong> ${t.subtopics.join(" · ")}</p>
-                <p><strong>Key definitions:</strong></p>
-                <ul class="compact">${t.definitions.map(d => `<li>${d}</li>`).join("")}</ul>
+             <p><strong>What to understand:</strong> ${renderUnderstandText(t)}</p>
+             <p style="margin-bottom:2px;"><strong>Key definitions:</strong></p>
+             ${renderKeyDefinitions(t)}
+             ${renderSubtopics(t)}
               </div>
               <div>
-                <p><strong>Essential formulas:</strong></p>
-                ${t.formulas.map(f => `<div class="formula-box">${f.expr}<div class="muted" style="font-family:inherit;margin-top:2px;">${f.note}</div></div>`).join("")}
-                <p><strong>Concept links:</strong> ${t.relationships}</p>
-                <p><strong>Be ready to demonstrate:</strong> ${t.demonstrate}</p>
+               <p><strong>Essential formulas:</strong></p>
+                ${renderEssentialFormulas(t)}
               </div>
             </div>
             <div style="margin-top:10px;display:flex;align-items:center;gap:8px;">
               <label class="muted"><strong>Mark status:</strong></label>
               <select class="status-select" data-topic-id="${t.id}">
-                <option value="Not Started" ${st==="Not Started"?"selected":""}>Not Started</option>
-                <option value="Learning" ${st==="Learning"?"selected":""}>Learning</option>
-                <option value="Mastered" ${st==="Mastered"?"selected":""}>Mastered</option>
+                <option value="Not Started" ${st === "Not Started" ? "selected" : ""}>Not Started</option>
+                <option value="Learning" ${st === "Learning" ? "selected" : ""}>Learning</option>
+                <option value="Mastered" ${st === "Mastered" ? "selected" : ""}>Mastered</option>
               </select>
             </div>
           </div>
@@ -1137,9 +1645,19 @@
         container.appendChild(det);
       });
     }
+
     document.getElementById("topicSearch").addEventListener("input", renderTopics);
     document.getElementById("topicPriorityFilter").addEventListener("change", renderTopics);
-
+    document.getElementById("topicsList").addEventListener("click", e => {
+      const btn = e.target.closest(".formula-toggle");
+      if (!btn) return;
+      const item = btn.closest(".formula-item");
+      const panel = item ? item.querySelector(".formula-details") : null;
+      if (!panel) return;
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      panel.classList.toggle("open", !expanded);
+    });
     // Questions Render
     function renderQuestions() {
       const q = document.getElementById("qSearch").value.toLowerCase();
@@ -1152,9 +1670,9 @@
         const curSt = state.questions[item.id] || "Not Attempted";
         const text = (item.prompt + " " + item.ref + " " + item.type).toLowerCase();
         return (tf === "all" || item.topicId === tf) &&
-               (sf === "all" || item.sourceType === sf) &&
-               (stf === "all" || curSt === stf) &&
-               (!q || text.includes(q));
+          (sf === "all" || item.sourceType === sf) &&
+          (stf === "all" || curSt === stf) &&
+          (!q || text.includes(q));
       });
       if (!filtered.length) {
         container.innerHTML = `<div class="card muted">No questions match your current filters.</div>`;
@@ -1172,13 +1690,13 @@
               <span class="badge ${PRIORITY_CLASS[topic.priority]}">${topic.priority}</span>
               <span class="muted">${item.type} · ${item.ref}</span>
             </div>
-            <span class="badge ${curSt==="Correct"?"b-ok":curSt==="Needs Review"?"b-warn":"b-l"}">${curSt}</span>
+            <span class="badge ${curSt === "Correct" ? "b-ok" : curSt === "Needs Review" ? "b-warn" : "b-l"}">${curSt}</span>
           </div>
           <p style="margin:6px 0 0;font-size:0.96rem;"><strong>${item.prompt}</strong></p>
           <div class="q-actions">
             <button class="btn btn-primary toggle-ans">Reveal Answer</button>
-            <button class="btn btn-ok ${curSt==="Correct"?"active":""}" data-st="Correct">Mark Correct</button>
-            <button class="btn btn-warn ${curSt==="Needs Review"?"active":""}" data-st="Needs Review">Needs Review</button>
+            <button class="btn btn-ok ${curSt === "Correct" ? "active" : ""}" data-st="Correct">Mark Correct</button>
+            <button class="btn btn-warn ${curSt === "Needs Review" ? "active" : ""}" data-st="Needs Review">Needs Review</button>
           </div>
           <div class="answer-panel">
             <ul class="compact">${item.answer.map(line => `<li>${line}</li>`).join("")}</ul>
@@ -1254,9 +1772,9 @@
           <td><span class="badge ${PRIORITY_CLASS[t.priority]}">${t.priority}</span></td>
           <td>
             <select class="status-select">
-              <option value="Not Started" ${st==="Not Started"?"selected":""}>Not Started</option>
-              <option value="Learning" ${st==="Learning"?"selected":""}>Learning</option>
-              <option value="Mastered" ${st==="Mastered"?"selected":""}>Mastered</option>
+              <option value="Not Started" ${st === "Not Started" ? "selected" : ""}>Not Started</option>
+              <option value="Learning" ${st === "Learning" ? "selected" : ""}>Learning</option>
+              <option value="Mastered" ${st === "Mastered" ? "selected" : ""}>Mastered</option>
             </select>
           </td>
           <td>${qc} / ${qs.length} correct</td>
@@ -1283,4 +1801,5 @@
     updateProgressUI();
   </script>
 </body>
+
 </html>
