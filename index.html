@@ -5,8 +5,8 @@
   <script>
     window.MathJax = {
       tex: {
-        inlineMath: [["\\(", "\\)"]],
-        displayMath: [["\\[", "\\]"]],
+        inlineMath: [["\\(", "\\)"], ["$", "$"]],
+        displayMath: [["\\[", "\\]"], ["$$", "$$"]],
         processEscapes: true
       },
       options: {
@@ -691,6 +691,57 @@
     .formula-detail-row strong {
       color: var(--text);
       font-weight: 600;
+    }
+
+
+    .comment-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .comment-toggle {
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
+
+    .comment-panel {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .comment-panel.open {
+      display: block;
+    }
+
+    .comment-list {
+      margin: 0 0 8px;
+      padding-left: 18px;
+    }
+
+    .comment-list li {
+      margin-bottom: 4px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .comment-input {
+      width: 100%;
+      min-height: 60px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: #fff;
+      resize: vertical;
     }
   </style>
 </head>
@@ -2151,6 +2202,30 @@
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"topics":{},"questions":{}}');
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateProgressUI(); }
 
+    const COMMENTS_STORAGE_KEY = "jan_stats_exam_prep_comments_v1";
+    const openCommentIds = new Set();
+
+    function loadComments() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(COMMENTS_STORAGE_KEY) || "{}");
+        return raw && typeof raw === "object" ? raw : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveComments(commentsByQ) {
+      localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(commentsByQ));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
     // Tabs
     document.querySelectorAll("#tabs button").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2160,6 +2235,7 @@
         document.getElementById(btn.dataset.tab).classList.add("active");
       });
     });
+
 
     // Overview
     const overviewGrid = document.getElementById("overviewGrid");
@@ -2417,6 +2493,25 @@
       panel.classList.toggle("open", !expanded);
       if (!expanded) typesetContainer(panel);
     });
+
+    function formatCommentHtml(rawText) {
+      const tokens = [];
+      const protectedText = String(rawText).replace(
+        /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+?\$)/g,
+        match => {
+          const id = `@@CMATH_${tokens.length}@@`;
+          tokens.push(escapeHtml(match));
+          return id;
+        }
+      );
+
+      let html = escapeHtml(protectedText);
+      html = html.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
+
+      return html.replace(/@@CMATH_(\d+)@@/g, (_, idx) => tokens[Number(idx)]);
+    }
+
     // Questions Render
     function renderQuestions() {
       const q = document.getElementById("qSearch").value.toLowerCase();
@@ -2442,6 +2537,14 @@
         const curSt = state.questions[item.id] || "Not Attempted";
         const card = document.createElement("div");
         card.className = "q-card";
+
+        const allComments = loadComments();
+        const qComments = Array.isArray(allComments[item.id]) ? allComments[item.id] : [];
+        const commentsOpen = openCommentIds.has(item.id);
+        const commentsHtml = qComments.length
+          ? `<ul class="comment-list">${qComments.map(c => `<li>${formatCommentHtml(c)}</li>`).join("")}</ul>`
+          : `<p class="muted" style="margin:0 0 8px;">No comments yet.</p>`;
+
         card.innerHTML = `
           <div class="q-header">
             <div>
@@ -2459,6 +2562,16 @@
           </div>
           <div class="answer-panel">
             <ul class="compact">${item.answer.map(line => `<li>${line}</li>`).join("")}</ul>
+            <div class="comment-section" data-qid="${escapeHtml(item.id)}">
+              <button type="button" class="btn comment-toggle" aria-expanded="${commentsOpen}">Comments (${qComments.length})</button>
+              <div class="comment-panel ${commentsOpen ? "open" : ""}">
+                ${commentsHtml}
+                <div class="comment-form">
+                  <textarea class="comment-input" placeholder="Add a note or comment for this question..."></textarea>
+                  <div><button type="button" class="btn add-comment-btn">Add Comment</button></div>
+                </div>
+              </div>
+            </div>
           </div>
         `;
         const ansPanel = card.querySelector(".answer-panel");
@@ -2481,6 +2594,37 @@
     ["qSearch", "qTopicFilter", "qSourceFilter", "qStatusFilter"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderQuestions);
       document.getElementById(id).addEventListener("change", renderQuestions);
+    });
+
+    document.getElementById("questionsList").addEventListener("click", e => {
+      const toggleBtn = e.target.closest(".comment-toggle");
+      if (toggleBtn) {
+        const section = toggleBtn.closest(".comment-section");
+        const panel = section ? section.querySelector(".comment-panel") : null;
+        if (!section || !panel) return;
+        const qid = section.dataset.qid;
+        const isOpen = panel.classList.toggle("open");
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) openCommentIds.add(qid);
+        else openCommentIds.delete(qid);
+        return;
+      }
+
+      const addBtn = e.target.closest(".add-comment-btn");
+      if (addBtn) {
+        const section = addBtn.closest(".comment-section");
+        const textarea = section ? section.querySelector(".comment-input") : null;
+        if (!section || !textarea) return;
+        const text = textarea.value;
+        if (!text.trim()) return;
+        const qid = section.dataset.qid;
+        const allComments = loadComments();
+        if (!Array.isArray(allComments[qid])) allComments[qid] = [];
+        allComments[qid].push(text);
+        saveComments(allComments);
+        openCommentIds.add(qid);
+        renderQuestions();
+      }
     });
 
     // Quick Revision
