@@ -743,6 +743,38 @@
       background: #fff;
       resize: vertical;
     }
+
+    .q-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-qa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .copy-qa-btn:hover {
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .copy-qa-btn.copied {
+      color: var(--ok);
+      border-color: #86efac;
+      background: var(--ok-bg);
+    }
   </style>
 </head>
 
@@ -2512,6 +2544,27 @@
       return html.replace(/@@CMATH_(\d+)@@/g, (_, idx) => tokens[Number(idx)]);
     }
 
+    function stripHtmlTags(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = String(html ?? "");
+      return tmp.textContent || "";
+    }
+
+    function formatQuestionAndAnswerText(item) {
+      const lines = [
+        "Question:",
+        stripHtmlTags(item.prompt).trim(),
+        "Answer:",
+        ...(Array.isArray(item.answer)
+          ? item.answer.map(entry => `- ${stripHtmlTags(entry).trim()}`)
+          : [])
+      ];
+      return lines.join("\n");
+    }
+
+    const COPY_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const COPIED_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
     // Questions Render
     function renderQuestions() {
       const q = document.getElementById("qSearch").value.toLowerCase();
@@ -2552,7 +2605,10 @@
               <span class="badge ${PRIORITY_CLASS[topic.priority]}">${topic.priority}</span>
               <span class="muted">${item.type} · ${item.ref}</span>
             </div>
-            <span class="badge ${curSt === "Correct" ? "b-ok" : curSt === "Needs Review" ? "b-warn" : "b-l"}">${curSt}</span>
+            <div class="q-header-right">
+              <span class="badge ${curSt === "Correct" ? "b-ok" : curSt === "Needs Review" ? "b-warn" : "b-l"}">${curSt}</span>
+              <button type="button" class="copy-qa-btn" data-copy-qid="${escapeHtml(item.id)}" title="Copy question &amp; answer" aria-label="Copy question &amp; answer">${COPY_ICON_SVG}</button>
+            </div>
           </div>
           <p style="margin:6px 0 0;font-size:0.96rem;"><strong>${item.prompt}</strong></p>
           <div class="q-actions">
@@ -2596,7 +2652,38 @@
       document.getElementById(id).addEventListener("change", renderQuestions);
     });
 
-    document.getElementById("questionsList").addEventListener("click", e => {
+    document.getElementById("questionsList").addEventListener("click", async e => {
+      const copyBtn = e.target.closest(".copy-qa-btn");
+      if (copyBtn) {
+        const qid = copyBtn.dataset.copyQid;
+        const item = QUESTIONS.find(q => q.id === qid);
+        if (!item) return;
+
+        const text = formatQuestionAndAnswerText(item);
+        try {
+          if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+            throw new Error("Clipboard API unavailable");
+          }
+          await navigator.clipboard.writeText(text);
+
+          copyBtn.classList.add("copied");
+          copyBtn.innerHTML = COPIED_ICON_SVG;
+          copyBtn.title = "Copied!";
+          copyBtn.setAttribute("aria-label", "Copied!");
+
+          clearTimeout(copyBtn._resetTimer);
+          copyBtn._resetTimer = setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyBtn.innerHTML = COPY_ICON_SVG;
+            copyBtn.title = "Copy question & answer";
+            copyBtn.setAttribute("aria-label", "Copy question & answer");
+          }, 1500);
+        } catch (err) {
+          console.error("Failed to copy question & answer:", err);
+        }
+        return;
+      }
+
       const toggleBtn = e.target.closest(".comment-toggle");
       if (toggleBtn) {
         const section = toggleBtn.closest(".comment-section");
@@ -2605,8 +2692,12 @@
         const qid = section.dataset.qid;
         const isOpen = panel.classList.toggle("open");
         toggleBtn.setAttribute("aria-expanded", String(isOpen));
-        if (isOpen) openCommentIds.add(qid);
-        else openCommentIds.delete(qid);
+        if (isOpen) {
+          openCommentIds.add(qid);
+          typesetContainer(panel);
+        } else {
+          openCommentIds.delete(qid);
+        }
         return;
       }
 
@@ -2626,7 +2717,6 @@
         renderQuestions();
       }
     });
-
     // Quick Revision
     document.getElementById("formulaTable").innerHTML = `
       <table>
