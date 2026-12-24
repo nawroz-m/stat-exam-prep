@@ -867,6 +867,12 @@
         margin: 12mm;
       }
     }
+
+    .topic-summary-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
   </style>
 </head>
 
@@ -1131,6 +1137,8 @@
   </main>
 
   <script>
+    const COPY_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const COPIED_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
     const PRIORITY_CLASS = {
       "Very High": "b-vh",
       "High": "b-h",
@@ -2578,6 +2586,105 @@
       const ready = window.MathJax?.startup?.promise || Promise.resolve();
       mathJaxQueue = Promise.all([mathJaxQueue, ready]).then(run);
     }
+
+    function stripHtmlTags(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = String(html ?? "");
+      return tmp.textContent || "";
+    }
+
+    function formatCommentHtml(rawText) {
+      const tokens = [];
+      const protectedText = String(rawText).replace(
+        /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+?\$)/g,
+        match => {
+          const id = `@@CMATH_${tokens.length}@@`;
+          tokens.push(escapeHtml(match));
+          return id;
+        }
+      );
+
+      let html = escapeHtml(protectedText);
+      html = html.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
+
+      return html.replace(/@@CMATH_(\d+)@@/g, (_, idx) => tokens[Number(idx)]);
+    }
+
+    const TOPIC_COMMENTS_STORAGE_KEY = "jan_stats_exam_prep_topic_comments_v1";
+    const openTopicCommentIds = new Set();
+
+    function loadTopicComments() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(TOPIC_COMMENTS_STORAGE_KEY) || "{}");
+        return raw && typeof raw === "object" ? raw : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveTopicComments(commentsByTopic) {
+      localStorage.setItem(TOPIC_COMMENTS_STORAGE_KEY, JSON.stringify(commentsByTopic));
+    }
+
+    function formatTopicForClipboard(topic) {
+      const lines = [
+        `Topic: ${stripHtmlTags(topic.title).trim()}`,
+        `Priority: ${topic.priority} | January Evidence: ${topic.janEvidence}`,
+        `References: ${stripHtmlTags(topic.refs).trim()}`,
+        "",
+        "Why It Matters:",
+        stripHtmlTags(topic.why).trim(),
+        "",
+        "What to Understand:",
+        stripHtmlTags(topic.understand).trim()
+      ];
+
+      const defs = Array.isArray(topic.keyDefinitions) && topic.keyDefinitions.length
+        ? topic.keyDefinitions.map(d => `- ${stripHtmlTags(d.term).trim()}: ${stripHtmlTags(d.definition).trim()}`)
+        : (topic.definitions || []).map(d => `- ${stripHtmlTags(d).trim()}`);
+      if (defs.length) {
+        lines.push("", "Key Definitions:", ...defs);
+      }
+
+      const subtopics = Array.isArray(topic.subtopicGroups) && topic.subtopicGroups.length
+        ? topic.subtopicGroups.map(g => `- ${stripHtmlTags(g.group).trim()}: ${(g.items || []).map(i => stripHtmlTags(i).trim()).join(", ")}`)
+        : (topic.subtopics || []).map(s => `- ${stripHtmlTags(s).trim()}`);
+      if (subtopics.length) {
+        lines.push("", "Subtopics:", ...subtopics);
+      }
+
+      const formulaLines = [];
+      if (Array.isArray(topic.formulaGroups) && topic.formulaGroups.length) {
+        topic.formulaGroups.forEach(g => {
+          if (g.group) formulaLines.push(`[${stripHtmlTags(g.group).trim()}]`);
+          (g.items || []).forEach(item => {
+            const parts = [stripHtmlTags(item.formula).trim()];
+            if (item.purpose) parts.push(`Purpose: ${stripHtmlTags(item.purpose).trim()}`);
+            if (item.whenToUse) parts.push(`When: ${stripHtmlTags(item.whenToUse).trim()}`);
+            if (item.vars) parts.push(`Vars: ${stripHtmlTags(item.vars).trim()}`);
+            if (item.distinction) parts.push(`Note: ${stripHtmlTags(item.distinction).trim()}`);
+            formulaLines.push(`- ${parts.join(" | ")}`);
+          });
+        });
+      } else if (Array.isArray(topic.formulas)) {
+        topic.formulas.forEach(f => {
+          formulaLines.push(`- ${stripHtmlTags(f.expr).trim()}${f.note ? ` | Note: ${stripHtmlTags(f.note).trim()}` : ""}`);
+        });
+      }
+      if (formulaLines.length) {
+        lines.push("", "Essential Formulas:", ...formulaLines);
+      }
+
+      if (topic.relationships) {
+        lines.push("", "Relationships:", stripHtmlTags(topic.relationships).trim());
+      }
+      if (topic.demonstrate) {
+        lines.push("", "Demonstrate:", stripHtmlTags(topic.demonstrate).trim());
+      }
+
+      return lines.join("\n");
+    }
     // Topics Render
     function renderTopics() {
       const q = document.getElementById("topicSearch").value.toLowerCase();
@@ -2598,23 +2705,41 @@
         const st = state.topics[t.id] || "Not Started";
         const det = document.createElement("details");
         det.className = "topic-card";
+        const allTopicComments = loadTopicComments();
+        const tComments = Array.isArray(allTopicComments[t.id]) ? allTopicComments[t.id] : [];
+        const topicCommentsOpen = openTopicCommentIds.has(t.id);
+        const topicCommentsHtml = tComments.length
+          ? `<ul class="comment-list">${tComments.map(c => `<li>${formatCommentHtml(c)}</li>`).join("")}</ul>`
+          : `<p class="muted" style="margin:0 0 8px;">No comments yet.</p>`;
         det.innerHTML = `
           <summary>
             <span><span class="badge ${PRIORITY_CLASS[t.priority]}">${t.priority}</span> ${t.title}</span>
-            <span class="muted">${st}</span>
+            <span class="topic-summary-right">
+              <span class="muted">${st}</span>
+              <button type="button" class="copy-qa-btn copy-topic-btn" data-copy-topic-id="${escapeHtml(t.id)}" title="Copy topic" aria-label="Copy topic">${COPY_ICON_SVG}</button>
+            </span>
           </summary>
           <div class="topic-body">
             <div class="two-col">
-              
               <div>
-             <p><strong>What to understand:</strong> ${renderUnderstandText(t)}</p>
-             <p style="margin-bottom:2px;"><strong>Key definitions:</strong></p>
-             ${renderKeyDefinitions(t)}
-             ${renderSubtopics(t)}
+                <p><strong>What to understand:</strong> ${renderUnderstandText(t)}</p>
+                <p style="margin-bottom:2px;"><strong>Key definitions:</strong></p>
+                ${renderKeyDefinitions(t)}
+                ${renderSubtopics(t)}
               </div>
               <div>
-               <p><strong>Essential formulas:</strong></p>
+                <p><strong>Essential formulas:</strong></p>
                 ${renderEssentialFormulas(t)}
+              </div>
+            </div>
+            <div class="comment-section" data-topic-id="${escapeHtml(t.id)}">
+              <button type="button" class="btn comment-toggle topic-comment-toggle" aria-expanded="${topicCommentsOpen}">Comments (${tComments.length})</button>
+              <div class="comment-panel ${topicCommentsOpen ? "open" : ""}">
+                ${topicCommentsHtml}
+                <div class="comment-form">
+                  <textarea class="comment-input" placeholder="Add a note or comment for this topic..."></textarea>
+                  <div><button type="button" class="btn add-comment-btn add-topic-comment-btn">Add Comment</button></div>
+                </div>
               </div>
             </div>
             <div style="margin-top:10px;display:flex;align-items:center;gap:8px;">
@@ -2642,41 +2767,6 @@
 
     document.getElementById("topicSearch").addEventListener("input", renderTopics);
     document.getElementById("topicPriorityFilter").addEventListener("change", renderTopics);
-    document.getElementById("topicsList").addEventListener("click", e => {
-      const btn = e.target.closest(".formula-toggle");
-      if (!btn) return;
-      const item = btn.closest(".formula-item");
-      const panel = item ? item.querySelector(".formula-details") : null;
-      if (!panel) return;
-      const expanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!expanded));
-      panel.classList.toggle("open", !expanded);
-      if (!expanded) typesetContainer(panel);
-    });
-
-    function formatCommentHtml(rawText) {
-      const tokens = [];
-      const protectedText = String(rawText).replace(
-        /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+?\$)/g,
-        match => {
-          const id = `@@CMATH_${tokens.length}@@`;
-          tokens.push(escapeHtml(match));
-          return id;
-        }
-      );
-
-      let html = escapeHtml(protectedText);
-      html = html.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
-      html = html.replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
-
-      return html.replace(/@@CMATH_(\d+)@@/g, (_, idx) => tokens[Number(idx)]);
-    }
-
-    function stripHtmlTags(html) {
-      const tmp = document.createElement("div");
-      tmp.innerHTML = String(html ?? "");
-      return tmp.textContent || "";
-    }
 
     function formatQuestionAndAnswerText(item) {
       const lines = [
@@ -2690,8 +2780,6 @@
       return lines.join("\n");
     }
 
-    const COPY_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
-    const COPIED_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 
     // Questions Render
     function renderQuestions() {
@@ -3057,6 +3145,85 @@
     });
     document.querySelector('#tabs button[data-tab="tables"]')?.addEventListener("click", () => {
       typesetContainer(document.getElementById("tables"));
+    });
+
+    document.getElementById("topicsList").addEventListener("click", async e => {
+      const copyTopicBtn = e.target.closest(".copy-topic-btn");
+      if (copyTopicBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const tid = copyTopicBtn.dataset.copyTopicId;
+        const topic = TOPICS.find(t => t.id === tid);
+        if (!topic) return;
+        try {
+          if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+            throw new Error("Clipboard API unavailable");
+          }
+          await navigator.clipboard.writeText(formatTopicForClipboard(topic));
+          copyTopicBtn.classList.add("copied");
+          copyTopicBtn.innerHTML = COPIED_ICON_SVG;
+          copyTopicBtn.title = "Copied!";
+          copyTopicBtn.setAttribute("aria-label", "Copied!");
+          clearTimeout(copyTopicBtn._resetTimer);
+          copyTopicBtn._resetTimer = setTimeout(() => {
+            copyTopicBtn.classList.remove("copied");
+            copyTopicBtn.innerHTML = COPY_ICON_SVG;
+            copyTopicBtn.title = "Copy topic";
+            copyTopicBtn.setAttribute("aria-label", "Copy topic");
+          }, 1500);
+        } catch (err) {
+          console.error("Failed to copy topic:", err);
+        }
+        return;
+      }
+
+      const toggleBtn = e.target.closest(".topic-comment-toggle");
+      if (toggleBtn) {
+        const section = toggleBtn.closest(".comment-section");
+        const panel = section ? section.querySelector(".comment-panel") : null;
+        if (!section || !panel) return;
+        const tid = section.dataset.topicId;
+        const isOpen = panel.classList.toggle("open");
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+          openTopicCommentIds.add(tid);
+          typesetContainer(panel);
+        } else {
+          openTopicCommentIds.delete(tid);
+        }
+        return;
+      }
+
+      const addBtn = e.target.closest(".add-topic-comment-btn");
+      if (addBtn) {
+        const section = addBtn.closest(".comment-section");
+        const textarea = section ? section.querySelector(".comment-input") : null;
+        if (!section || !textarea) return;
+        const text = textarea.value;
+        if (!text.trim()) return;
+        const tid = section.dataset.topicId;
+        const allComments = loadTopicComments();
+        if (!Array.isArray(allComments[tid])) allComments[tid] = [];
+        allComments[tid].push(text);
+        saveTopicComments(allComments);
+        openTopicCommentIds.add(tid);
+        renderTopics();
+        const updatedPanel = document.querySelector(
+          `#topicsList .comment-section[data-topic-id="${CSS.escape(tid)}"] .comment-panel`
+        );
+        if (updatedPanel) typesetContainer(updatedPanel);
+        return;
+      }
+
+      const btn = e.target.closest(".formula-toggle");
+      if (!btn) return;
+      const item = btn.closest(".formula-item");
+      const panel = item ? item.querySelector(".formula-details") : null;
+      if (!panel) return;
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      panel.classList.toggle("open", !expanded);
+      if (!expanded) typesetContainer(panel);
     });
   </script>
 </body>
